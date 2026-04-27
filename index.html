@@ -1,0 +1,5918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Botafogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   Portal Botafogo — CSS
+   Design: Dark mode, same language as Copa 2026
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg:       #060910;
+  --bg2:      #0b0e18;
+  --bg3:      #101525;
+  --bg4:      #141a2e;
+  --border:   #1a2540;
+  --border2:  #243060;
+  --text:     #e2e8f0;
+  --muted:    #5a7090;
+  --dim:      #3a5070;
+  --gold:     #d4a843;
+  --green:    #22c55e;
+  --red:      #e04040;
+  --blue:     #3a8fd4;
+  --bot-black: #1a1a1a;
+  --bot-white: #ffffff;
+  --bot-star:  #d4a843;
+  --bench-blue: #2563eb;
+}
+
+body.light {
+  --bg:       #f8f9fb;
+  --bg2:      #ffffff;
+  --bg3:      #f1f5f9;
+  --bg4:      #e8ecf2;
+  --border:   #e2e8f0;
+  --border2:  #cbd5e1;
+  --text:     #0f172a;
+  --muted:    #64748b;
+  --dim:      #94a3b8;
+  --gold:     #b8960a;
+  --green:    #16a34a;
+  --red:      #dc2626;
+  --blue:     #2563eb;
+  --bot-black: #0f172a;
+  --bot-white: #0f172a;
+  --bench-blue: #1d4ed8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── Light mode overrides ── */
+body.light .comp-detail-card,
+body.light .lt-card,
+body.light .card { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+body.light .cal-item { box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+body.light .cal-expand { background: var(--bg4); }
+body.light .proximo-match { background: linear-gradient(135deg, #f0f4f8 0%, #e8edf4 50%, #f0f4f8 100%); border-color: var(--border); }
+body.light .jogo-header { background: linear-gradient(135deg, #f0f4f8 0%, #e8edf4 50%, #f0f4f8 100%); border-color: var(--border); }
+body.light .classif-table tr.classif-bota td { background: #fffbeb; }
+body.light .text-green { color: var(--green) !important; }
+body.light .text-red { color: var(--red) !important; }
+body.light .text-gold { color: var(--gold) !important; }
+
+/* ── MASTHEAD ── */
+#masthead {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 24px;
+}
+.logo-dim { color: var(--muted); font-size: 16px; letter-spacing: 2px; margin-left: 4px; }
+
+#nav { display: flex; flex: 1; height: 100%; }
+
+.nav-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: all 0.12s;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-btn.active { color: var(--bot-star); border-bottom-color: var(--bot-star); }
+
+.nav-actions { display: flex; gap: 8px; margin-left: auto; }
+
+.btn-sync {
+  font-size: 18px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.btn-sync:hover { color: var(--gold); border-color: var(--gold); }
+
+.btn-theme {
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  color: var(--muted); cursor: pointer; font-size: 14px; padding: 4px 8px;
+  transition: all 0.15s;
+}
+.btn-theme:hover { color: var(--gold); border-color: var(--gold); }
+.btn-sync.spinning { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-add {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--bg3);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 4px;
+  padding: 0 12px;
+  height: 32px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.btn-add:hover { background: rgba(212,168,67,0.1); }
+
+/* ── CONTENT ── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.panel-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ── DASHBOARD GRID ── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.card-hero { grid-column: 1; }
+.card-wide { grid-column: 2; }
+.card-full { grid-column: 1 / -1; }
+
+/* Proximo Jogo */
+.proximo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.proximo-match {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #080e20 0%, #0d1530 50%, #081820 100%);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+}
+.proximo-vs {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--text);
+  flex: 1;
+}
+.proximo-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.proximo-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.proximo-comp {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.proximo-local {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+.proximo-local.casa { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.proximo-local.fora { background: rgba(224,64,64,0.15); color: var(--red); border: 1px solid rgba(224,64,64,0.3); }
+
+/* Resultados */
+.resultados-list { display: flex; flex-direction: column; gap: 6px; }
+.resultado-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.resultado-row:hover { border-color: var(--border2); }
+.resultado-comp {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 40px;
+}
+.resultado-rodada {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  width: 24px;
+  text-align: center;
+}
+.resultado-adversario {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}
+.resultado-placar {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: center;
+}
+.resultado-placar.vitoria { color: var(--green); }
+.resultado-placar.empate  { color: var(--gold); }
+.resultado-placar.derrota { color: var(--red); }
+.resultado-local {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 32px;
+  text-align: center;
+}
+.resultado-badges { display: flex; gap: 4px; }
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.badge-pre { background: rgba(58,143,212,0.15); color: var(--blue); border: 1px solid rgba(58,143,212,0.3); }
+.badge-pos { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+
+/* Competicoes Grid */
+.comps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.comp-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.comp-card:hover { border-color: var(--gold); }
+.comp-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.comp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.comp-stat {
+  text-align: center;
+}
+.comp-stat-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+}
+.comp-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.comp-record {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Relatorios */
+.relatorios-info {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.rel-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rel-stat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+}
+.rel-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.rel-portal-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 10px 14px;
+  background: rgba(46, 184, 92, 0.1);
+  border: 1px solid rgba(46, 184, 92, 0.35);
+  border-radius: 6px;
+  color: var(--green, #2eb85c);
+  text-decoration: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.rel-portal-link:hover {
+  background: rgba(46, 184, 92, 0.2);
+  border-color: rgba(46, 184, 92, 0.6);
+}
+.rel-portal-icon { font-size: 18px; line-height: 1; }
+.rel-portal-txt { line-height: 1.2; }
+
+/* ── CALENDARIO ── */
+.filtros { display: flex; gap: 8px; }
+.select-filtro {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.select-filtro option { background: var(--bg2); }
+
+.calendario-list { display: flex; flex-direction: column; gap: 3px; max-width: 780px; }
+
+.cal-month-header {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  padding: 16px 0 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+/* ── Row principal (compacto) ── */
+.cal-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.12s;
+  overflow: hidden;
+}
+.cal-item:hover { border-color: var(--border2); }
+.cal-item.expanded { border-color: var(--border2); }
+
+.cal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.cal-row:hover { background: var(--bg3); }
+.cal-comp-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 6px;
+  border-radius: 2px;
+  border: 1px solid;
+  min-width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.cal-escudo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.cal-fase {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+}
+.cal-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 74px;
+}
+.cal-rodada {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  min-width: 22px;
+  text-align: center;
+}
+.cal-adversario {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cal-placar {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+.cal-local {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  min-width: 32px;
+  text-align: center;
+}
+.cal-spacer { flex: 1; }
+.cal-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.cal-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.cal-badge:hover { border-color: var(--border2); color: var(--muted); }
+.cal-badge.has { color: var(--text); border-color: var(--border2); }
+.cal-badge.badge-pre.has { color: var(--blue); border-color: rgba(58,143,212,0.4); background: rgba(58,143,212,0.06); }
+.cal-badge.badge-col.has { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.06); }
+.cal-badge.badge-ind.has { color: var(--gold); border-color: rgba(212,168,67,0.4); background: rgba(212,168,67,0.06); }
+.cal-badge.badge-ficha.has { color: var(--text); border-color: var(--border2); background: rgba(128,128,128,0.08); }
+.cal-chevron {
+  font-size: 10px;
+  color: var(--dim);
+  transition: transform 0.2s;
+  margin-left: 2px;
+}
+.cal-item.expanded .cal-chevron { transform: rotate(90deg); }
+
+/* ── Painel expandido (accordion) ── */
+.cal-expand {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg3);
+  padding: 12px 14px;
+}
+.cal-item.expanded .cal-expand { display: block; }
+
+.cal-expand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cal-meta-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+  margin-bottom: 2px;
+}
+.cal-meta-val {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ── Tabs de relatório inline ── */
+.cal-rel-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.cal-rel-tab {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.12s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.cal-rel-tab:hover { color: var(--text); }
+.cal-rel-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.cal-rel-tab .tab-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.cal-rel-content {
+  min-height: 36px;
+}
+.cal-rel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.cal-rel-item-name {
+  font-size: 11px;
+  flex: 1;
+}
+.cal-rel-item-file {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+}
+.cal-rel-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+  transition: all 0.12s;
+}
+.cal-rel-btn:hover { border-color: var(--border2); background: var(--bg4); }
+.cal-rel-btn-del { color: var(--red); border-color: rgba(224,64,64,0.3); }
+.cal-rel-btn-del:hover { background: rgba(224,64,64,0.08); }
+
+.cal-rel-empty {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  padding: 6px 0;
+}
+.cal-rel-upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 0;
+}
+.cal-rel-upload-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  border: 1px dashed var(--border2);
+  padding: 4px 10px;
+  border-radius: 3px;
+  transition: all 0.12s;
+}
+.cal-rel-upload-btn:hover { background: rgba(58,143,212,0.06); border-color: var(--blue); }
+.cal-rel-nome-input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 8px;
+  color: var(--text);
+  flex: 1;
+  max-width: 250px;
+}
+.cal-rel-nome-input::placeholder { color: var(--dim); }
+
+.cal-extract-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.cal-extract-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+.cal-extract-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all 0.12s;
+}
+.cal-extract-link:hover { border-color: var(--border2); color: var(--text); background: var(--bg2); }
+.cal-extract-link.link-pre:hover { color: var(--blue); border-color: rgba(58,143,212,0.4); }
+.cal-extract-link.link-col:hover { color: var(--green); border-color: rgba(34,197,94,0.4); }
+.cal-extract-link.link-ind:hover { color: var(--gold); border-color: rgba(212,168,67,0.4); }
+
+/* ── COMPETICOES DETAIL ── */
+.competicoes-detail { display: flex; flex-direction: column; gap: 20px; }
+.comp-detail-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+}
+.comp-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.comp-detail-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.comp-detail-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+.comp-jogos-table {
+  width: auto;
+  border-collapse: collapse;
+}
+.comp-jogos-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.comp-jogos-table td {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(26,37,64,0.4);
+}
+.comp-jogos-table tr:hover td { background: var(--bg3); }
+
+/* ── Classificacao ── */
+.classif-section { margin-bottom: 20px; }
+.classif-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.classif-rodada {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+.classif-table {
+  width: 100%;
+  border-collapse: collapse;
+  max-width: 500px;
+}
+.classif-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-align: center;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.classif-table th.classif-time { text-align: left; }
+.classif-table th.classif-pos { text-align: center; width: 28px; }
+.classif-table td {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 4px 6px;
+  text-align: center;
+  border-bottom: 1px solid rgba(26,37,64,0.3);
+  color: var(--text);
+}
+.classif-table td.classif-pos {
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+.classif-table td.classif-time {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+.classif-table td.classif-pts {
+  font-weight: 700;
+  color: var(--gold);
+}
+.classif-table tr.classif-bota td {
+  background: rgba(212,168,67,0.06);
+  color: var(--bot-white);
+}
+.classif-table tr.classif-bota td.classif-time { font-weight: 700; }
+.classif-table tr:hover td { background: var(--bg3); }
+
+.comp-jogos-section { margin-top: 16px; }
+
+/* ── Classificacao link ── */
+.classif-link {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.classif-link:hover { color: var(--blue); text-decoration: underline; }
+
+/* ── TIMES ── */
+.times-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.time-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.time-card:hover { border-color: var(--border2); background: var(--bg3); transform: translateY(-2px); }
+.time-card-bota {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.06);
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  text-align: left;
+}
+.time-card-bota .time-card-escudo { width: 40px; height: 40px; margin: 0; }
+.time-card-bota .time-card-nome {
+  font-size: 16px;
+  color: var(--gold);
+}
+.time-card-bota:hover { border-color: var(--gold); background: rgba(212,168,67,0.12); }
+.time-card-escudo { width: 48px; height: 48px; object-fit: contain; margin: 0 auto 8px; display: block; }
+.time-card-escudo-placeholder { width: 48px; height: 48px; margin: 0 auto 8px; background: var(--bg3); border-radius: 8px; }
+.time-card-nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Time Detalhe */
+.time-voltar {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 12px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: all 0.12s;
+}
+.time-voltar:hover { color: var(--text); border-color: var(--border2); }
+
+.time-detalhe-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.time-detalhe-escudo { width: 56px; height: 56px; object-fit: contain; }
+.time-detalhe-nome {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+.time-detalhe-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.time-grupo-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin: 16px 0 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.time-jogadores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+.time-jogador-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color 0.12s;
+}
+.time-jogador-card:hover { border-color: var(--border2); }
+.time-jogador-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.time-jogador-nome {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.time-jogador-info {
+  display: flex;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+.time-jogador-pos {
+  font-weight: 600;
+  color: var(--dim);
+}
+.time-jogador-resumo {
+  display: flex;
+  gap: 6px;
+}
+.stat-mini {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  background: var(--bg3);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Info geral — chips abaixo do nome */
+.time-jogador-geral {
+  display: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.time-jogador-card.expanded .time-jogador-geral { display: flex; }
+.geral-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--text);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* Stats expandidas */
+.time-jogador-stats {
+  display: none;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.time-jogador-card.expanded {
+  grid-column: 1 / -1;
+}
+.time-jogador-card.expanded .time-jogador-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 1fr);
+  gap: 10px 20px;
+  overflow-x: auto;
+}
+@media (max-width: 1400px) {
+  .time-jogador-card.expanded .time-jogador-stats {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+@media (max-width: 700px) { .time-jogador-card.expanded .time-jogador-stats { grid-template-columns: 1fr; } }
+
+.stat-group { }
+.stat-group-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+/* Stat bar v2 — label | min | bar com chip dentro | max em linha */
+.stat-row-v2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  font-size: 10px;
+  min-height: 22px;
+}
+.stat-row-v2:first-of-type { margin-top: 14px; }
+.stat-row-v2.no-bar {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.stat-label {
+  color: var(--text);
+  min-width: 78px;
+  max-width: 100px;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: 'Barlow', sans-serif;
+  line-height: 1.15;
+}
+.stat-val-plain {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-num-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 10px;
+  min-width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.stat-num-min,
+.stat-num-max {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 9px;
+  color: var(--muted);
+  min-width: 36px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stat-num-min { text-align: right; }
+.stat-num-max { text-align: left; }
+.stat-val-above {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.25;
+  z-index: 3;
+  min-width: 28px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra + media embaixo */
+.stat-bar-wrap {
+  flex: 1;
+  min-width: 60px;
+  position: relative;
+  height: 20px;
+}
+.stat-bar-track {
+  display: block;
+  position: relative;
+  height: 20px;
+  width: 100%;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stat-bar-fill-v2 {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  opacity: 0.35;
+}
+.stat-bar-avg-line {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #d4944a;
+  opacity: 0.75;
+  border-radius: 1px;
+  transform: translateX(-1px);
+  z-index: 2;
+}
+.stat-avg-below {
+  position: absolute;
+  top: 24px;
+  transform: translateX(-50%);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #d4944a;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* ── Time subabas (Elenco / Analise) ── */
+.time-subabas {
+  display: flex;
+  gap: 0;
+  margin: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.time-subaba {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  cursor: pointer;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.12s;
+}
+.time-subaba:hover { color: var(--text); }
+.time-subaba.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── Analise de Dados ── */
+.analise-filtros {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.filtro-group { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+.filtro-group label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn-limpar {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-limpar:hover { border-color: var(--gold); color: var(--gold); }
+
+.analise-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.resumo-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.resumo-valor {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: var(--text);
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+.resumo-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+.r-v { color: #46c06e; margin-right: 6px; }
+.r-e { color: #d4a843; margin-right: 6px; }
+.r-d { color: #d95c5c; }
+
+.analise-tabela-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.analise-cat {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.analise-cat-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.analise-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+}
+.analise-tabela th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.analise-tabela th.col-stat { text-align: left; }
+.analise-tabela td {
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(128,128,128,0.08);
+}
+.analise-tabela td.col-stat {
+  color: var(--text);
+  font-weight: 500;
+}
+.analise-tabela td.col-pro, .analise-tabela td.col-adv, .analise-tabela td.col-diff {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.analise-tabela td.col-pro { color: var(--text); font-weight: 600; }
+.analise-tabela td.col-adv { color: var(--muted); }
+.diff-pos { color: #46c06e; font-weight: 600; }
+.diff-neg { color: #d95c5c; font-weight: 600; }
+.diff-neutro { color: var(--muted); }
+
+.analise-jogos {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.analise-jogos-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.jogos-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+}
+.jogos-tabela th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 4px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.jogos-tabela td {
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(128,128,128,0.08);
+}
+.jogos-tabela td.jg-data { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+.jogos-tabela td.jg-comp { font-size: 11px; color: var(--muted); }
+.jogos-tabela td.jg-nome { color: var(--text); font-weight: 500; }
+.jogos-tabela td.jg-placar { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+.jogos-tabela td.jg-res { font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-align: center; width: 30px; }
+
+/* ═════════════════════════════════════════════════════════
+   ANALISE SETORIAL
+   ═════════════════════════════════════════════════════════ */
+.set-teams {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.set-team-pick { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.set-limit-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--dim, #7c8aa0);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.set-limit-label input {
+  width: 50px;
+  padding: 2px 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  color: var(--text, #e6eaf0);
+  border-radius: 2px;
+  text-align: center;
+}
+.set-limit-label input:focus { outline: none; border-color: var(--gold, #d4a843); }
+.set-side-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.set-label-A { color: #3b82f6; }
+.set-label-B { color: #f97316; }
+.set-team-pick select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.set-vs-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding-bottom: 6px;
+}
+.set-global-filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.set-global-filters label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.set-global-filters select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.set-pitches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.set-pitch-wrap { position: relative; }
+.set-pitch-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 4px;
+  border-radius: 3px 3px 0 0;
+  text-transform: uppercase;
+}
+.set-pitch-label.set-label-A { background: rgba(59,130,246,0.1); color: #3b82f6; }
+.set-pitch-label.set-label-B { background: rgba(249,115,22,0.1); color: #f97316; }
+.set-lineup-bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px 6px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+.set-form-sel,
+.set-lineup-sel {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 6px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.set-form-sel { width: 90px; }
+.set-lineup-sel { flex: 1; }
+.set-lineup-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 4px 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.set-lineup-btn:hover { color: var(--text); border-color: var(--border2); }
+
+.set-pitch {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 0 0 4px 4px;
+  padding: 4px;
+}
+.set-field {
+  position: relative;
+  width: 100%;
+  padding-bottom: 50%;
+  background: linear-gradient(180deg, rgba(34,197,94,0.03) 0%, rgba(34,197,94,0.06) 50%, rgba(34,197,94,0.03) 100%);
+  border: 2px solid rgba(34,197,94,0.2);
+  border-radius: 3px;
+  overflow: visible;
+}
+.set-field-lines { position: absolute; inset: 0; pointer-events: none; }
+.set-half-line { position: absolute; top: 50%; left: 5%; right: 5%; height: 1px; background: rgba(34,197,94,0.15); }
+.set-center-circle { position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; transform: translate(-50%,-50%); border: 1px solid rgba(34,197,94,0.15); border-radius: 50%; }
+.set-penalty-box { position: absolute; left: 20%; right: 20%; height: 18%; border: 1px solid rgba(34,197,94,0.12); }
+.set-pb-top { top: 0; border-top: none; }
+.set-pb-bottom { bottom: 0; border-bottom: none; }
+.set-goal-box { position: absolute; left: 32%; right: 32%; height: 8%; border: 1px solid rgba(34,197,94,0.1); }
+.set-gb-top { top: 0; border-top: none; }
+.set-gb-bottom { bottom: 0; border-bottom: none; }
+
+.set-slot { position: absolute; transform: translate(-50%,-50%); z-index: 2; text-align: center; }
+.set-slot-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.set-slot-dot:hover { border-color: var(--text); }
+.set-slot-dot.filled-A { border-color: #3b82f6; background: rgba(59,130,246,0.15); color: #3b82f6; }
+.set-slot-dot.filled-B { border-color: #f97316; background: rgba(249,115,22,0.15); color: #f97316; }
+.set-slot-dot.highlighted { box-shadow: 0 0 0 4px rgba(212,168,67,0.4); border-color: var(--gold) !important; }
+.set-slot-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2px;
+  white-space: nowrap;
+  text-align: center;
+  background: #111;
+  padding: 1px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.set-slot-name:empty { display: none; }
+.set-slot select { position: absolute; top: 0; left: 0; width: 40px; height: 40px; opacity: 0; cursor: pointer; }
+
+.set-sector-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  margin-top: 4px;
+}
+.set-sector-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.set-sector-btn:hover { color: var(--text); }
+.set-sector-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.set-analysis { padding: 14px 4px; }
+.set-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+}
+.set-empty-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.set-grp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.set-grp-side { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.set-grp-vs {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.set-num-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+.set-num-sup { background: rgba(70,192,110,0.15); color: #46c06e; }
+.set-num-inf { background: rgba(217,92,92,0.15); color: #d95c5c; }
+.set-num-eq  { background: rgba(128,128,128,0.15); color: var(--muted); }
+.set-num-note {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.set-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+}
+.set-chip-A { background: rgba(59,130,246,0.1); color: #3b82f6; border: 1px solid rgba(59,130,246,0.25); }
+.set-chip-B { background: rgba(249,115,22,0.1); color: #f97316; border: 1px solid rgba(249,115,22,0.25); }
+
+.set-mt {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: var(--bg);
+}
+.set-mt-sect {
+  background: var(--bg2);
+  padding: 6px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+.set-mt-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto 1fr 70px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  min-height: 28px;
+}
+.set-mt-row:last-child { border-bottom: none; }
+.set-mt-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.set-mt-val.val-A { text-align: right; }
+.set-mt-val.val-B { text-align: left; }
+.set-mt-val.win { color: #46c06e; }
+.set-mt-val.lose { color: #d95c5c; }
+.set-mt-val.draw { color: var(--muted); }
+.set-mt-lbl {
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0 4px;
+  line-height: 1.2;
+  min-width: 100px;
+}
+.set-mt-bar-wrap {
+  position: relative;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  margin: 0 6px;
+}
+.set-mt-bar-wrap.bar-left { direction: rtl; }
+.set-mt-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+.set-mt-bar-fill.bar-A { background: linear-gradient(90deg, rgba(59,130,246,0.3), #3b82f6); }
+.set-mt-bar-fill.bar-B { background: linear-gradient(270deg, rgba(249,115,22,0.3), #f97316); }
+
+/* ── Times sub-nav ── */
+.times-subnav {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.times-subnav-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.12s;
+}
+.times-subnav-btn:hover { color: var(--text); }
+.times-subnav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── Benchmarks ── */
+.bench-posicoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.bench-pos-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.bench-pos-btn:hover { border-color: var(--border2); background: var(--bg3); }
+.bench-pos-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,0.06); }
+.bench-pos-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+  margin-left: 4px;
+}
+
+.bench-header {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.bench-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.bench-cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 700px) { .bench-cats { grid-template-columns: 1fr; } }
+
+.bench-cat {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+}
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+.bench-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.bench-table td {
+  font-size: 11px;
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(26,37,64,0.3);
+}
+.bench-label { color: var(--muted); }
+.bench-avg { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+.bench-bota { font-family: 'IBM Plex Mono', monospace; font-weight: 600; cursor: help; }
+.bench-bota-good { color: var(--green); }
+.bench-bota-bad { color: var(--red); }
+.bench-bota-th { color: var(--gold); }
+.bench-max { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--green); }
+.bench-top { font-weight: 600; color: var(--gold); }
+.bench-table tr:hover td { background: var(--bg3); }
+
+/* ── ELENCO ── */
+.elenco-grid { display: flex; flex-direction: column; gap: 20px; }
+.elenco-grupo {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.elenco-grupo-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+.elenco-jogadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.jogador-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.jogador-numero {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 24px;
+  text-align: center;
+}
+.jogador-info { flex: 1; }
+.jogador-nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.jogador-posicao {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── MODAL ── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,6,14,0.92);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-content {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  position: relative;
+}
+.modal-wide { max-width: 860px; }
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--text); }
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* Modal Jogo Detalhe */
+.jogo-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(135deg, #080e20, #0d1530, #081820);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+.jogo-teams { flex: 1; text-align: center; }
+.jogo-team-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+.jogo-placar {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 80px;
+  text-align: center;
+}
+.jogo-vs {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--dim);
+}
+.jogo-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.jogo-meta-item {
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.jogo-meta-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.jogo-meta-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.jogo-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.jogo-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.12s;
+}
+.jogo-link-pre {
+  background: rgba(58,143,212,0.15);
+  color: var(--blue);
+  border: 1px solid rgba(58,143,212,0.3);
+}
+.jogo-link-pre:hover { background: rgba(58,143,212,0.25); }
+.jogo-link-pos {
+  background: rgba(34,197,94,0.15);
+  color: var(--green);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+.jogo-link-pos:hover { background: rgba(34,197,94,0.25); }
+
+/* ── FORM ── */
+.modal-form { max-width: 480px; }
+.form-row {
+  margin-bottom: 12px;
+}
+.form-row label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.form-row input,
+.form-row select {
+  width: 100%;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+.btn-primary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 24px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+
+/* ── RELATORIOS SECTION ── */
+.rel-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.rel-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.rel-tab {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.rel-tab:hover { color: var(--text); }
+.rel-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.rel-content { min-height: 80px; }
+
+.rel-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.rel-empty {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  padding: 16px;
+  text-align: center;
+}
+
+.rel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.rel-icon {
+  font-size: 16px;
+  width: 24px;
+  text-align: center;
+  color: var(--red);
+}
+.rel-item-info { flex: 1; }
+.rel-item-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.rel-item-file {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+}
+.rel-item-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+}
+.rel-item-actions { display: flex; gap: 6px; }
+.rel-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.12s;
+}
+.rel-btn-open {
+  background: rgba(58,143,212,0.12);
+  color: var(--blue);
+  border-color: rgba(58,143,212,0.3);
+}
+.rel-btn-open:hover { background: rgba(58,143,212,0.25); }
+.rel-btn-del {
+  background: rgba(224,64,64,0.08);
+  color: var(--red);
+  border-color: rgba(224,64,64,0.2);
+}
+.rel-btn-del:hover { background: rgba(224,64,64,0.2); }
+
+.rel-upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rel-upload-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--bg3);
+  border: 1px dashed var(--border2);
+  color: var(--gold);
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.rel-upload-btn:hover { border-color: var(--gold); background: rgba(212,168,67,0.08); }
+.rel-nome-input {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 6px 10px;
+  flex: 1;
+  max-width: 240px;
+}
+.rel-nome-input:focus { outline: none; border-color: var(--gold); }
+.rel-uploading {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  padding: 4px 0;
+}
+
+/* ── MINUTAGEM ── */
+.minutagem-filtros {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.minutagem-search {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 8px 14px;
+  min-width: 220px;
+}
+.minutagem-search:focus { outline: none; border-color: var(--gold); }
+.minutagem-search::placeholder { color: var(--muted); }
+.minutagem-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.minutagem-container {
+  overflow-x: auto;
+}
+.minutagem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 700px;
+}
+.minutagem-th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+.minutagem-th.num { text-align: right; }
+.minutagem-th.sortable { cursor: pointer; transition: color 0.12s; }
+.minutagem-th.sortable:hover { color: var(--text); }
+.minutagem-th.sorted-asc,
+.minutagem-th.sorted-desc { color: var(--gold); }
+.minutagem-th.sorted-asc::after { content: ' \25B2'; font-size: 7px; }
+.minutagem-th.sorted-desc::after { content: ' \25BC'; font-size: 7px; }
+
+.minutagem-row { transition: background 0.08s; }
+.minutagem-row:hover { background: var(--bg3); }
+
+.minutagem-td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(26,37,64,0.4);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.minutagem-td.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+}
+.minutagem-td.bold { font-weight: 700; }
+.minutagem-td.jogos-baixo { color: #16a34a; font-weight: 700; }
+.minutagem-td.jogos-medio { color: #ea9035; font-weight: 700; }
+.minutagem-td.jogos-alto  { color: #dc2626; font-weight: 700; }
+.minutagem-td.nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.minutagem-td.equipe span,
+.minutagem-td.equipe img {
+  vertical-align: middle;
+}
+.minutagem-td.equipe img {
+  margin-right: 6px;
+}
+.minutagem-td.pos {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.minutagem-escudo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   CAMPEONATO — Classificação + Jogos por Rodada
+   ═══════════════════════════════════════════════ */
+
+.btn-atualizar {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-atualizar:hover { background: var(--bg4); border-color: var(--gold); color: var(--gold); }
+.btn-atualizar:disabled { opacity: 0.5; cursor: wait; }
+.camp-status {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.camp-status.loading { background: rgba(58,143,212,0.1); border: 1px solid rgba(58,143,212,0.3); color: var(--blue); }
+.camp-status.success { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
+.camp-status.error { background: rgba(224,64,64,0.1); border: 1px solid rgba(224,64,64,0.3); color: var(--red); }
+
+.camp-layout {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Classificacao no Campeonato */
+.camp-classif {
+  margin-bottom: 24px;
+}
+.camp-classif-table {
+  width: 100%;
+  font-size: 13px;
+}
+.camp-classif-table td, .camp-classif-table th {
+  padding: 6px 8px;
+}
+.camp-escudo-mini {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.camp-classif-table .classif-time {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.camp-classif-table .classif-time a {
+  white-space: nowrap;
+}
+/* Zonas da classificacao */
+tr.zone-liberta td:first-child {
+  border-left: 3px solid var(--green);
+}
+tr.zone-sula td:first-child {
+  border-left: 3px solid var(--blue);
+}
+tr.zone-rebaixa td:first-child {
+  border-left: 3px solid var(--red);
+}
+
+/* Rodada navigation */
+.camp-rodadas-header {
+  margin-bottom: 16px;
+}
+.camp-rodada-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.camp-nav-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.camp-nav-btn:hover {
+  background: var(--bg4);
+  border-color: var(--border2);
+}
+.camp-rodada-label {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* Rodada chips */
+.camp-rodada-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.camp-chip {
+  width: 28px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+}
+.camp-chip.done {
+  background: rgba(34,197,94,0.08);
+  border-color: rgba(34,197,94,0.25);
+  color: var(--green);
+}
+.camp-chip.partial {
+  background: rgba(212,168,67,0.08);
+  border-color: rgba(212,168,67,0.25);
+  color: var(--gold);
+}
+.camp-chip.active {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+.camp-chip:hover:not(.active) {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+/* Match cards */
+.camp-jogos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.camp-match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  gap: 12px;
+  transition: border-color 0.15s;
+}
+.camp-match:hover {
+  border-color: var(--border2);
+}
+.camp-match-bota {
+  border-left: 3px solid var(--gold);
+}
+.camp-match-future {
+  opacity: 0.6;
+}
+.camp-match-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.camp-match-time:last-child {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.camp-match-nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp-match-time.win .camp-match-nome {
+  color: var(--green);
+}
+.camp-match-time.loss .camp-match-nome {
+  color: var(--muted);
+}
+.camp-match-time.draw .camp-match-nome {
+  color: var(--gold);
+}
+.camp-match-placar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  min-width: 60px;
+  justify-content: center;
+}
+.camp-placar-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 18px;
+  text-align: center;
+}
+.camp-placar-x {
+  font-size: 12px;
+  color: var(--muted);
+}
+.camp-placar-vs {
+  font-size: 12px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── HELPERS ── */
+.muted { color: var(--muted); }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-gold { color: var(--gold); }
+.text-blue { color: var(--blue); }
+
+/* ══════════════════════════════════════════════════════
+   SETORIAL — MÓDULOS TÁTICOS (Time x Time + setores)
+   ══════════════════════════════════════════════════════ */
+
+.set-mod {
+  margin: 14px 0;
+  background: var(--bg2, #12161c);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.set-mod-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2.5px;
+  color: var(--gold, #d4a843);
+  margin-bottom: 4px;
+}
+.set-mod-desc {
+  font-size: 11px;
+  color: var(--dim, #7c8aa0);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+/* Pressing */
+.set-pressing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.set-pressing-card {
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.set-pressing-card.cls-A { border-left: 3px solid #3b82f6; }
+.set-pressing-card.cls-B { border-left: 3px solid #f97316; }
+.set-pressing-team {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text, #e6eaf0);
+  margin-bottom: 4px;
+}
+.set-pressing-linha {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--gold, #d4a843);
+}
+.set-pressing-desc {
+  font-size: 10.5px;
+  color: var(--dim, #7c8aa0);
+  margin: 2px 0 6px;
+  line-height: 1.4;
+}
+.set-pressing-sub { font-size: 11px; color: var(--text, #e6eaf0); }
+.set-pressing-sub-desc { font-size: 10px; color: var(--muted, #56607a); margin-bottom: 6px; }
+.set-pressing-mets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 10.5px;
+  color: var(--dim, #7c8aa0);
+  border-top: 1px dashed var(--border, #2a3040);
+  padding-top: 6px;
+}
+.set-pressing-mets strong { color: var(--text, #e6eaf0); }
+
+/* Transição */
+.set-tr-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 55px;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+}
+.set-tr-label { font-size: 11px; color: var(--text, #e6eaf0); }
+.set-tr-row.cls-A .set-tr-label { color: #3b82f6; }
+.set-tr-row.cls-B .set-tr-label { color: #f97316; }
+.set-tr-bar-wrap {
+  height: 10px;
+  background: var(--bg3, #1a1f28);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.set-tr-bar { height: 100%; transition: width 0.25s; }
+.set-tr-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Elo Fraco */
+.set-elo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.set-elo-card {
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.set-elo-head {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 6px 10px;
+}
+.set-elo-head.exploit { background: rgba(34,197,94,0.1); color: #22c55e; }
+.set-elo-head.protect { background: rgba(224,64,64,0.1); color: #e04040; }
+.set-elo-body { padding: 10px 12px; }
+.set-elo-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text, #e6eaf0);
+  margin-bottom: 6px;
+}
+.set-elo-bar-wrap {
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.set-elo-bar-fill { height: 100%; transition: width 0.3s; }
+.set-elo-score { font-size: 11px; color: var(--dim, #7c8aa0); margin-bottom: 8px; }
+.set-elo-score strong { color: var(--text, #e6eaf0); }
+.set-elo-mets-title { font-size: 10px; color: var(--muted, #56607a); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.set-elo-metric {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border, #2a3040);
+}
+.set-elo-metric:last-child { border-bottom: none; }
+.set-elo-metric span:first-child { color: var(--dim, #7c8aa0); }
+.set-elo-pct { font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+.set-elo-pct em { color: var(--muted, #56607a); font-weight: 400; font-style: normal; font-size: 10px; }
+
+/* FUT-SAT */
+.set-futsat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.set-futsat-team {
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.set-futsat-team-head {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border, #2a3040);
+}
+.set-futsat-player {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border, #2a3040);
+}
+.set-futsat-player:last-child { border-bottom: none; }
+.set-futsat-player.cls-A .set-futsat-name { color: #3b82f6; }
+.set-futsat-player.cls-B .set-futsat-name { color: #f97316; }
+.set-futsat-name { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.set-futsat-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.set-futsat-tag {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  background: rgba(212,168,67,0.08);
+  color: var(--text, #e6eaf0);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 3px;
+  line-height: 1.35;
+}
+.set-futsat-tag strong { color: var(--gold, #d4a843); letter-spacing: 0.5px; }
+
+/* Line Summary */
+.set-line-block {
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.set-line-head {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold, #d4a843);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Top Jogadores */
+.set-top-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+.set-top-card {
+  background: var(--bg3, #1a1f28);
+  border: 1px solid var(--border, #2a3040);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.set-top-cat {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold, #d4a843);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border, #2a3040);
+}
+.set-top-side { margin-bottom: 6px; }
+.set-top-side:last-child { margin-bottom: 0; }
+.set-top-team {
+  font-size: 10px;
+  color: var(--muted, #56607a);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.set-top-side.cls-A .set-top-team { color: #3b82f6; }
+.set-top-side.cls-B .set-top-team { color: #f97316; }
+.set-top-row {
+  display: grid;
+  grid-template-columns: 20px 1fr 55px;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  padding: 2px 0;
+}
+.set-top-rank {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted, #56607a);
+  font-size: 10px;
+  text-align: center;
+}
+.set-top-name { color: var(--text, #e6eaf0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-top-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--gold, #d4a843);
+  text-align: right;
+}
+
+/* Leitura do Confronto */
+.set-text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.set-text-list li {
+  padding: 6px 0 6px 18px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text, #e6eaf0);
+  border-bottom: 1px dashed var(--border, #2a3040);
+  position: relative;
+}
+.set-text-list li:last-child { border-bottom: none; }
+.set-text-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 4px;
+  color: var(--gold, #d4a843);
+}
+.set-text-list strong { color: var(--gold, #d4a843); }
+
+/* ── ATUALIZACAO DE DADOS (card-uploads no Dashboard) ── */
+.uploads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .uploads-grid { grid-template-columns: 1fr; }
+}
+.upload-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.upload-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.upload-icon { font-size: 18px; }
+.upload-title { flex: 1; }
+.upload-card-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.upload-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+.upload-btn {
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.15s, border-color 0.15s;
+}
+.upload-btn:hover {
+  background: rgba(212,168,67,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.upload-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.upload-status {
+  font-size: 11px;
+  min-height: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.upload-status.ok { color: var(--green); }
+.upload-status.err { color: var(--red); }
+.upload-status.busy { color: var(--gold); }
+.upload-meta {
+  font-size: 10px;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.5;
+}
+.uploads-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.upload-action-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.upload-action-btn:hover {
+  background: rgba(212,168,67,0.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.upload-action-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.uploads-log {
+  margin-top: 14px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  max-height: 140px;
+  overflow-y: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  display: none;
+}
+.uploads-log.visible { display: block; }
+.uploads-log-row { padding: 1px 0; color: var(--muted); }
+.uploads-log-row.ok { color: var(--green); }
+.uploads-log-row.err { color: var(--red); }
+.uploads-log-row.warn { color: var(--gold); }
+.uploads-log-row .ts { color: var(--muted); margin-right: 8px; }
+
+/* ── BOTAO PDF MASTHEAD ── */
+.btn-pdf {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--gold);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-pdf:hover {
+  background: rgba(212,168,67,0.15);
+  border-color: var(--gold);
+}
+.btn-pdf.generating { opacity: 0.6; cursor: wait; }
+.btn-pdf.generating::after { content: ' …'; }
+
+/* ── MODAL SELETOR DE PDF ── */
+.modal-pdf-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .modal-pdf-list { grid-template-columns: 1fr; }
+}
+.modal-pdf-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.modal-pdf-item:hover {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.05);
+}
+.modal-pdf-item.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.modal-pdf-item.disabled:hover {
+  border-color: var(--border);
+  background: var(--bg3);
+}
+.modal-pdf-item-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.modal-pdf-item-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.modal-pdf-item-filters {
+  font-size: 10px;
+  color: var(--gold);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Botao PDF na barra de setores */
+.set-sector-btn.set-pdf-btn {
+  margin-left: auto;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.set-sector-btn.set-pdf-btn:hover {
+  background: rgba(212,168,67,0.15);
+}
+
+/* Opcoes do modal de PDF setorial */
+.set-pdf-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  background: var(--bg3);
+  font-size: 12px;
+}
+.set-pdf-opt:hover {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.05);
+}
+.set-pdf-opt input[type=checkbox] {
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+/* ── SELINHOS TEC/FIS no setorial ── */
+.set-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  margin-left: 3px;
+  line-height: 1.4;
+}
+.set-badge-tec {
+  background: rgba(255,140,0,0.18);
+  color: #ff9c2c;
+  border: 1px solid rgba(255,140,0,0.4);
+}
+.set-badge-fis {
+  background: rgba(34,197,94,0.18);
+  color: #22c55e;
+  border: 1px solid rgba(34,197,94,0.4);
+}
+body.light .set-badge-tec { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+body.light .set-badge-fis { background: #dcfce7; color: #166534; border-color: #86efac; }
+/* No slot-name (no pitch), badges menores */
+.set-slot-name .set-badge {
+  font-size: 7px;
+  padding: 0 3px;
+  margin-left: 2px;
+}
+/* Em pdf-mode, mantem badges visiveis com cores light */
+body.pdf-mode .set-badge-tec {
+  background: #ffedd5 !important;
+  color: #c2410c !important;
+  border: 1px solid #fdba74 !important;
+}
+body.pdf-mode .set-badge-fis {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #86efac !important;
+}
+
+/* ── PDF MODE — usado pelo Playwright ao gerar PDF do setorial completo ── */
+body.pdf-mode {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+body.pdf-mode #masthead,
+body.pdf-mode .modal,
+body.pdf-mode .panel:not(#panel-times),
+body.pdf-mode .times-subnav,
+body.pdf-mode .panel-header,
+body.pdf-mode #times-grid,
+body.pdf-mode #time-detalhe,
+body.pdf-mode #benchmarks-view,
+body.pdf-mode .set-pitches,
+body.pdf-mode .set-global-filters,
+body.pdf-mode .set-teams,
+body.pdf-mode .set-sector-tabs,
+body.pdf-mode #setorial-pdf-header.hidden,
+body.pdf-mode .set-lineup-bar { display: none !important; }
+body.pdf-mode #setorial-view { display: block !important; padding: 12mm 8mm; }
+body.pdf-mode #content { max-width: none !important; padding: 0 !important; }
+body.pdf-mode #setAnalysis {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: none !important;
+  padding: 0 !important;
+}
+body.pdf-mode #setAnalysis,
+body.pdf-mode #setAnalysis * {
+  color: #0f172a !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+body.pdf-mode #setAnalysis .muted,
+body.pdf-mode #setAnalysis .set-mt-sect,
+body.pdf-mode #setAnalysis .set-mod-desc,
+body.pdf-mode #setAnalysis .set-mt-label { color: #475569 !important; }
+body.pdf-mode #setAnalysis .set-grp-header,
+body.pdf-mode #setAnalysis .set-mt,
+body.pdf-mode #setAnalysis .set-mod-card,
+body.pdf-mode #setAnalysis .set-pressing-card,
+body.pdf-mode #setAnalysis .set-elo-card,
+body.pdf-mode #setAnalysis .set-line-card,
+body.pdf-mode #setAnalysis .set-top-card,
+body.pdf-mode #setAnalysis .set-text-list {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 5px !important;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+body.pdf-mode #setAnalysis .set-mt-sect {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #d4a843 !important;
+  margin: 6px 0 4px 0;
+}
+body.pdf-mode #setAnalysis .set-mt-bar-track {
+  background: #e2e8f0 !important;
+  height: 8px !important;
+  border-radius: 4px !important;
+}
+body.pdf-mode #setAnalysis .set-mt-bar-A,
+body.pdf-mode #setAnalysis .set-mt-bar-fill-A {
+  background: #1e40af !important;
+}
+body.pdf-mode #setAnalysis .set-mt-bar-B,
+body.pdf-mode #setAnalysis .set-mt-bar-fill-B {
+  background: #d4a843 !important;
+}
+body.pdf-mode #setAnalysis .set-mt-bar-fill {
+  background: #d4a843 !important;
+}
+body.pdf-mode #setAnalysis .set-elo-score-bar,
+body.pdf-mode #setAnalysis .set-bar {
+  background: #e2e8f0 !important;
+}
+body.pdf-mode #setAnalysis .set-elo-score-fill,
+body.pdf-mode #setAnalysis .set-bar-fill {
+  background: #d4a843 !important;
+}
+body.pdf-mode #setAnalysis [class*="-bar-A"],
+body.pdf-mode #setAnalysis [class*="-fill-A"] {
+  background: #1e40af !important;
+}
+body.pdf-mode #setAnalysis [class*="-bar-B"],
+body.pdf-mode #setAnalysis [class*="-fill-B"] {
+  background: #d4a843 !important;
+}
+body.pdf-mode #setAnalysis strong { color: #0f172a !important; font-weight: 700 !important; }
+body.pdf-mode #setAnalysis .set-chip {
+  background: #fef3c7 !important;
+  color: #854d0e !important;
+}
+body.pdf-mode #setAnalysis .set-chip-A { background: #dbeafe !important; color: #1e40af !important; }
+body.pdf-mode #setAnalysis .set-chip-B { background: #fef3c7 !important; color: #854d0e !important; }
+body.pdf-mode #setAnalysis .set-num-badge { background: #d4a843 !important; color: #ffffff !important; }
+body.pdf-mode .set-pdf-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid #d4a843;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+body.pdf-mode .set-pdf-header img { width: 36px; height: 36px; object-fit: contain; }
+body.pdf-mode .set-pdf-header .titulo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  color: #0f172a !important;
+  flex: 1;
+}
+body.pdf-mode .set-pdf-header .marca {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #64748b !important;
+  text-align: right;
+}
+body.pdf-mode .set-pdf-header .marca .data {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0;
+  color: #94a3b8 !important;
+  margin-top: 2px;
+}
+
+@page { size: A4; margin: 12mm 10mm; }
+body.pdf-mode { font-size: 11px; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ MASTHEAD ═══ -->
+<header id="masthead">
+  <div class="logo">BOTAFOGO<span class="logo-dim">ANALYTICS</span></div>
+  <nav id="nav">
+    <button class="nav-btn active" data-panel="dashboard">Dashboard</button>
+    <button class="nav-btn" data-panel="calendario">Calendario</button>
+    <button class="nav-btn" data-panel="campeonato">Campeonato Brasileiro</button>
+    <button class="nav-btn" data-panel="competicoes">Competicoes</button>
+    <button class="nav-btn" data-panel="times" style="display:none">Times</button>
+    <button class="nav-btn" data-panel="minutagem">Controle de Jogos</button>
+    <button class="nav-btn" data-panel="dados" style="display:none">Dados</button>
+  </nav>
+  <div class="nav-actions">
+    <button id="btn-theme" class="btn-theme" title="Alternar tema claro/escuro">&#9788;</button>
+    <button id="btn-pdf-current" style="display:none" class="btn-pdf" title="Exportar relatorio em PDF">&#11015; PDF</button>
+    <button id="btn-sync" style="display:none" class="btn-sync" title="Sincronizar dados">&#x21bb;</button>
+    <button id="btn-add-jogo" style="display:none" class="btn-add" title="Adicionar jogo">+ Jogo</button>
+  </div>
+</header>
+
+<!-- ═══ CONTENT ═══ -->
+<main id="content">
+
+  <!-- DASHBOARD -->
+  <section id="panel-dashboard" class="panel active">
+    <div class="dashboard-grid">
+
+      <!-- Proximo Jogo -->
+      <div class="card card-hero" id="card-proximo">
+        <div class="card-label">PROXIMO JOGO</div>
+        <div id="proximo-content" class="proximo-content">
+          <span class="muted">Carregando...</span>
+        </div>
+      </div>
+
+      <!-- Ultimos Resultados -->
+      <div class="card card-wide" id="card-resultados">
+        <div class="card-label">ULTIMOS RESULTADOS</div>
+        <div id="resultados-list" class="resultados-list"></div>
+      </div>
+
+      <!-- Competicoes Resumo -->
+      <div class="card card-full" id="card-comps">
+        <div class="card-label">COMPETICOES</div>
+        <div id="comps-grid" class="comps-grid"></div>
+      </div>
+
+      <!-- Relatorios Rapidos -->
+      <div class="card card-full" id="card-relatorios">
+        <div class="card-label">RELATORIOS DISPONIVEIS</div>
+        <div id="relatorios-info" class="relatorios-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DADOS (atualizacao de fontes) -->
+  <section id="panel-dados" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Atualizacao de Dados</h2>
+      <span class="muted" style="font-size:11px">Suba arquivos novos do Wyscout e SkillCorner. As fontes alimentam Times, Benchmarks e Setorial.</span>
+    </div>
+
+    <div class="uploads-grid">
+
+      <!-- Wyscout Elencos: dados tecnicos dos jogadores -->
+      <div class="upload-card" id="upload-card-elencos">
+        <div class="upload-card-header">
+          <span class="upload-icon">&#128202;</span>
+          <span class="upload-title">Dados Tecnicos dos Jogadores</span>
+        </div>
+        <div class="upload-card-desc">Wyscout — elencos completos dos 20 times com partidas, gols, xG, assists, etc.</div>
+        <div class="upload-card-body">
+          <input type="file" id="input-elencos" accept=".xlsx,.xlsm" style="display:none">
+          <button type="button" class="upload-btn" id="btn-upload-elencos">&#8682; Carregar arquivo .xlsx</button>
+          <div class="upload-status" id="status-elencos"></div>
+          <div class="upload-meta" id="meta-elencos">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- SkillCorner: dados fisicos -->
+      <div class="upload-card" id="upload-card-skillcorner">
+        <div class="upload-card-header">
+          <span class="upload-icon">&#127939;</span>
+          <span class="upload-title">Dados Fisicos dos Jogadores</span>
+        </div>
+        <div class="upload-card-desc">SkillCorner — distancias, sprints, aceleracoes. Um arquivo por time. Pode subir varios.</div>
+        <div class="upload-card-body">
+          <input type="file" id="input-skillcorner" accept=".csv" multiple style="display:none">
+          <button type="button" class="upload-btn" id="btn-upload-skillcorner">&#8682; Carregar 1+ arquivos .csv</button>
+          <div class="upload-status" id="status-skillcorner"></div>
+          <div class="upload-meta" id="meta-skillcorner">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- Wyscout Team Stats: jogo a jogo -->
+      <div class="upload-card" id="upload-card-teamstats">
+        <div class="upload-card-header">
+          <span class="upload-icon">&#9917;</span>
+          <span class="upload-title">Dados Jogo a Jogo das Equipes</span>
+        </div>
+        <div class="upload-card-desc">Wyscout Team Stats — um arquivo por time. Pode subir varios de uma vez.</div>
+        <div class="upload-card-body">
+          <input type="file" id="input-teamstats" accept=".xlsx,.xlsm" multiple style="display:none">
+          <button type="button" class="upload-btn" id="btn-upload-teamstats">&#8682; Carregar 1+ arquivos .xlsx</button>
+          <div class="upload-status" id="status-teamstats"></div>
+          <div class="upload-meta" id="meta-teamstats">Carregando...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="uploads-actions">
+      <button type="button" class="upload-action-btn" id="btn-dados-atualizar-resultados" title="Buscar resultados atualizados do FlashScore">
+        &#x21bb; Atualizar Resultados (FlashScore)
+      </button>
+      <button type="button" class="upload-action-btn" id="btn-dados-sync" title="Sincronizar com Pre-Jogo, Pos-Jogo e demais portais">
+        &#x21bb; Sincronizar Tudo
+      </button>
+    </div>
+
+    <div class="uploads-log" id="uploads-log"></div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section id="panel-calendario" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Calendario de Jogos</h2>
+      <div class="filtros">
+        <select id="filtro-comp" class="select-filtro">
+          <option value="">Todas as competicoes</option>
+        </select>
+        <select id="filtro-status" class="select-filtro">
+          <option value="">Todos</option>
+          <option value="encerrado">Encerrados</option>
+          <option value="agendado">Agendados</option>
+        </select>
+      </div>
+    </div>
+    <div id="calendario-list" class="calendario-list"></div>
+  </section>
+
+  <!-- CAMPEONATO -->
+  <section id="panel-campeonato" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Campeonato Brasileiro 2026</h2>
+      <button id="btn-atualizar-resultados" style="display:none" class="btn-atualizar" title="Atualizar resultados via FlashScore">&#x21bb; Atualizar Resultados</button>
+    </div>
+    <div id="camp-status" class="camp-status" style="display:none"></div>
+    <div class="camp-layout">
+      <div id="camp-classif" class="camp-classif"></div>
+      <div class="camp-rodadas-header">
+        <div class="camp-rodada-nav">
+          <button id="camp-prev" class="camp-nav-btn" title="Rodada anterior">&#9664;</button>
+          <span id="camp-rodada-label" class="camp-rodada-label">Rodada 1</span>
+          <button id="camp-next" class="camp-nav-btn" title="Proxima rodada">&#9654;</button>
+        </div>
+        <div class="camp-rodada-chips" id="camp-rodada-chips"></div>
+      </div>
+      <div id="camp-jogos" class="camp-jogos"></div>
+    </div>
+  </section>
+
+  <!-- COMPETICOES -->
+  <section id="panel-competicoes" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Competicoes 2026</h2>
+    </div>
+    <div id="competicoes-detail" class="competicoes-detail"></div>
+  </section>
+
+  <!-- TIMES -->
+  <section id="panel-times" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Times — Brasileiro Serie A 2026</h2>
+    </div>
+    <div class="times-subnav">
+      <button class="times-subnav-btn active" onclick="showTimesView('grid')">Times</button>
+      <button class="times-subnav-btn" onclick="showTimesView('benchmarks')">Benchmarks por Posicao</button>
+      <button class="times-subnav-btn" onclick="showTimesView('setorial')">Analise Setorial</button>
+    </div>
+    <div id="times-grid" class="times-grid"></div>
+    <div id="time-detalhe" style="display:none"></div>
+    <div id="benchmarks-view" style="display:none"></div>
+    <div id="setorial-view" style="display:none">
+      <div class="set-teams">
+        <div class="set-team-pick">
+          <span class="set-side-label set-label-A">TIME A</span>
+          <select id="setTeamA" onchange="setTeamChange('A')"></select>
+          <label class="set-limit-label" title="Últimos N jogos deste time (vazio = todos)">Últimos
+            <input type="number" id="setLimitA" min="1" max="200" placeholder="todos" onchange="setLimitChanged('A')" oninput="setLimitChanged('A')">
+            jogos
+          </label>
+        </div>
+        <div class="set-vs-badge">VS</div>
+        <div class="set-team-pick">
+          <span class="set-side-label set-label-B">TIME B</span>
+          <select id="setTeamB" onchange="setTeamChange('B')"></select>
+          <label class="set-limit-label" title="Últimos N jogos deste time (vazio = todos)">Últimos
+            <input type="number" id="setLimitB" min="1" max="200" placeholder="todos" onchange="setLimitChanged('B')" oninput="setLimitChanged('B')">
+            jogos
+          </label>
+        </div>
+      </div>
+      <div class="set-global-filters">
+        <label>Temporada</label>
+        <select id="setFilterTemporada" onchange="setFiltersChanged()">
+          <option value="">Todas</option>
+        </select>
+        <label>Competicao</label>
+        <select id="setFilterCompeticao" onchange="setFiltersChanged()">
+          <option value="">Todas</option>
+        </select>
+        <label>Local</label>
+        <select id="setFilterLocal" onchange="setFiltersChanged()">
+          <option value="">Todos</option>
+          <option value="casa">Casa</option>
+          <option value="fora">Fora</option>
+        </select>
+      </div>
+      <div class="set-pitches">
+        <div class="set-pitch-wrap">
+          <div class="set-pitch-label set-label-A" id="setPitchLabelA">TIME A</div>
+          <div class="set-lineup-bar">
+            <select class="set-form-sel" id="setFormA" onchange="setFormChange('A')"></select>
+            <select class="set-lineup-sel" id="setLineupA" onchange="setLoadLineup('A',this.value)"><option value="">— Carregar —</option></select>
+            <button class="set-lineup-btn" onclick="setSaveLineup('A')" title="Salvar escalacao">💾</button>
+            <button class="set-lineup-btn" id="setDefBtnA" onclick="setToggleDefault('A')" title="Definir como padrao">⭐</button>
+            <button class="set-lineup-btn" onclick="setDeleteLineup('A')" title="Excluir escalacao">🗑</button>
+          </div>
+          <div class="set-pitch">
+            <div class="set-field" id="setFieldA">
+              <div class="set-field-lines">
+                <div class="set-half-line"></div>
+                <div class="set-center-circle"></div>
+                <div class="set-penalty-box set-pb-top"></div>
+                <div class="set-penalty-box set-pb-bottom"></div>
+                <div class="set-goal-box set-gb-top"></div>
+                <div class="set-goal-box set-gb-bottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="set-pitch-wrap">
+          <div class="set-pitch-label set-label-B" id="setPitchLabelB">TIME B</div>
+          <div class="set-lineup-bar">
+            <select class="set-form-sel" id="setFormB" onchange="setFormChange('B')"></select>
+            <select class="set-lineup-sel" id="setLineupB" onchange="setLoadLineup('B',this.value)"><option value="">— Carregar —</option></select>
+            <button class="set-lineup-btn" onclick="setSaveLineup('B')" title="Salvar escalacao">💾</button>
+            <button class="set-lineup-btn" id="setDefBtnB" onclick="setToggleDefault('B')" title="Definir como padrao">⭐</button>
+            <button class="set-lineup-btn" onclick="setDeleteLineup('B')" title="Excluir escalacao">🗑</button>
+          </div>
+          <div class="set-pitch">
+            <div class="set-field" id="setFieldB">
+              <div class="set-field-lines">
+                <div class="set-half-line"></div>
+                <div class="set-center-circle"></div>
+                <div class="set-penalty-box set-pb-top"></div>
+                <div class="set-penalty-box set-pb-bottom"></div>
+                <div class="set-goal-box set-gb-top"></div>
+                <div class="set-goal-box set-gb-bottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="set-sector-tabs" id="setSectorTabs"></div>
+      <div class="set-analysis" id="setAnalysis">
+        <div class="set-empty">
+          <div class="set-empty-title">Selecione os times, posicione os jogadores e escolha um setor</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLE DE JOGOS -->
+  <section id="panel-minutagem" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Controle de Jogos — Campeonato Brasileiro 2026</h2>
+    </div>
+    <div class="minutagem-filtros">
+      <input type="text" id="minutagem-search" class="minutagem-search" placeholder="Buscar jogador...">
+      <select id="minutagem-filtro-pos" class="select-filtro">
+        <option value="">Todas posicoes</option>
+      </select>
+      <select id="minutagem-filtro-time" class="select-filtro">
+        <option value="">Todos os times</option>
+      </select>
+      <span id="minutagem-count" class="minutagem-count"></span>
+      <span class="muted" style="font-size:11px">Atualizar dados pelo Dashboard &rsaquo; Atualizacao de Dados</span>
+    </div>
+    <div id="minutagem-container" class="minutagem-container">
+      <table class="minutagem-table" id="minutagem-table">
+        <thead>
+          <tr>
+            <th class="minutagem-th sortable" data-col="nome">Jogador</th>
+            <th class="minutagem-th sortable" data-col="equipe_curto">Equipe</th>
+            <th class="minutagem-th sortable" data-col="pos_ajustada">Posicao</th>
+            <th class="minutagem-th sortable num" data-col="idade">Idade</th>
+            <th class="minutagem-th sortable num" data-col="jogos">Jogos</th>
+            <th class="minutagem-th sortable num" data-col="minutos">Minutos</th>
+            <th class="minutagem-th sortable num" data-col="min_por_jogo">Min/J</th>
+            <th class="minutagem-th sortable num" data-col="gols">Gols</th>
+            <th class="minutagem-th sortable num" data-col="assists">Assists</th>
+          </tr>
+        </thead>
+        <tbody id="minutagem-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ MODAL JOGO DETALHE ═══ -->
+<div id="modal-jogo" class="modal" style="display:none">
+  <div class="modal-content modal-wide">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <div id="modal-body"></div>
+
+    <!-- Area de Relatorios -->
+    <div id="modal-relatorios" class="rel-section">
+      <div class="rel-tabs">
+        <button class="rel-tab active" data-tipo="prejogo">Pre-Jogo</button>
+        <button class="rel-tab" data-tipo="posjogo_coletivo">Pos-Jogo Coletivo</button>
+        <button class="rel-tab" data-tipo="posjogo_individual">Pos-Jogo Individual</button>
+        <button class="rel-tab" data-tipo="ficha">Ficha do Jogo</button>
+      </div>
+      <div class="rel-content">
+        <div id="rel-list" class="rel-list"></div>
+        <div class="rel-upload">
+          <label class="rel-upload-label">
+            <input type="file" id="rel-file" accept=".pdf" style="display:none">
+            <span class="rel-upload-btn">+ Adicionar PDF</span>
+          </label>
+          <input type="text" id="rel-nome" class="rel-nome-input" placeholder="Nome (opcional, ex: nome do jogador)">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL NOVO JOGO ═══ -->
+<div id="modal-novo-jogo" class="modal" style="display:none">
+  <div class="modal-content modal-form">
+    <button class="modal-close" id="modal-novo-close">&times;</button>
+    <h3 class="modal-title">Adicionar Jogo</h3>
+    <form id="form-novo-jogo">
+      <div class="form-row">
+        <label>Competicao</label>
+        <select id="nj-comp" required></select>
+      </div>
+      <div class="form-row">
+        <label>Rodada</label>
+        <input type="number" id="nj-rodada" min="1">
+      </div>
+      <div class="form-row">
+        <label>Adversario</label>
+        <input type="text" id="nj-adversario" required placeholder="Nome do adversario">
+      </div>
+      <div class="form-row">
+        <label>Data</label>
+        <input type="date" id="nj-data">
+      </div>
+      <div class="form-row">
+        <label>Horario</label>
+        <input type="time" id="nj-horario">
+      </div>
+      <div class="form-row">
+        <label>Local</label>
+        <select id="nj-local">
+          <option value="casa">Casa</option>
+          <option value="fora">Fora</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Estadio</label>
+        <input type="text" id="nj-estadio" placeholder="Nome do estadio">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   Portal Botafogo — Frontend JS
+   ═══════════════════════════════════════════════ */
+
+const API = '';
+let dashboardData = null;
+let allJogos = [];
+let competicoes = [];
+
+// Cores por competicao
+const COMP_COLORS = {
+  'brasileiro_2026':     { bg: 'rgba(34,197,94,0.12)', border: 'rgba(34,197,94,0.4)', color: '#22c55e', label: 'BRA' },
+  'carioca_2026':        { bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.4)', color: '#ef4444', label: 'CAR' },
+  'copa_do_brasil_2026': { bg: 'rgba(212,168,67,0.12)', border: 'rgba(212,168,67,0.4)', color: '#d4a843', label: 'CDB' },
+  'sulamericana_2026':   { bg: 'rgba(58,143,212,0.12)', border: 'rgba(58,143,212,0.4)', color: '#3a8fd4', label: 'SUL' },
+  'libertadores_2026':   { bg: 'rgba(34,197,94,0.12)', border: 'rgba(34,197,94,0.4)', color: '#16a34a', label: 'LIB' },
+};
+
+// Escudos locais (extraidos do Excel do usuario)
+const ESCUDO_FILES = {
+  'Athletico-PR': 'athletico_pr', 'Athletico Paranaense': 'athletico_pr',
+  'Atletico-MG': 'atletico_mg', 'Atlético Mineiro': 'atletico_mg', 'Atletico Mineiro': 'atletico_mg',
+  'Bahia': 'bahia', 'Botafogo': 'botafogo',
+  'Chapecoense': 'chapecoense', 'Corinthians': 'corinthians',
+  'Coritiba': 'coritiba', 'Cruzeiro': 'cruzeiro',
+  'Flamengo': 'flamengo', 'Fluminense': 'fluminense',
+  'Gremio': 'gremio', 'Grêmio': 'gremio',
+  'Internacional': 'internacional', 'Mirassol': 'mirassol',
+  'Palmeiras': 'palmeiras', 'Red Bull Bragantino': 'red_bull_bragantino',
+  'Remo': 'remo', 'Santos': 'santos',
+  'Sao Paulo': 'sao_paulo', 'São Paulo': 'sao_paulo',
+  'Vasco': 'vasco', 'Vasco da Gama': 'vasco',
+  'Vitoria': 'vitoria', 'Vitória': 'vitoria',
+};
+function getEscudoSrc(name) {
+  const f = ESCUDO_FILES[name];
+  return f ? `/static/escudos/${f}.png` : null;
+}
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  setupTheme();
+  setupNav();
+  setupModals();
+  setupFilters();
+  setupFormNovoJogo();
+  setupDashboardUploads();
+  setupPdfButton();
+  loadDashboard();
+  loadUploadStatus();
+
+  // PDF mode: Playwright abre o portal com query especial e renderiza setorial completo
+  if (false && new URLSearchParams(location.search).get('pdf-mode') === '1') {
+    runPdfMode();
+  }
+});
+
+async function runPdfMode() {
+  const qs = new URLSearchParams(location.search);
+  document.body.classList.add('pdf-mode');
+  // Forca light theme para impressao
+  document.body.classList.remove('light');
+
+  // Navega para Times > Setorial
+  const btnTimes = document.querySelector('.nav-btn[data-panel="times"]');
+  if (btnTimes) btnTimes.click();
+  await new Promise(r => setTimeout(r, 200));
+
+  if (typeof showTimesView === 'function') {
+    showTimesView('setorial');
+  }
+
+  // Espera setInit terminar (pode estar carregando temporadas/competicoes)
+  for (let i = 0; i < 50; i++) {
+    if (window._setInited && document.getElementById('setTeamA')?.options.length > 1) break;
+    await new Promise(r => setTimeout(r, 100));
+  }
+
+  // Aplica state via query
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val != null && val !== '') {
+      el.value = val;
+      el.dispatchEvent(new Event('change'));
+    }
+  };
+
+  setVal('setFilterTemporada', qs.get('temporada'));
+  setVal('setFilterCompeticao', qs.get('competicao'));
+  setVal('setFilterLocal', qs.get('local'));
+  setVal('setLimitA', qs.get('limitA'));
+  setVal('setLimitB', qs.get('limitB'));
+  setVal('setTeamA', qs.get('timeA'));
+  setVal('setTeamB', qs.get('timeB'));
+
+  // Espera caches dos times carregarem (setLoadTeam dispara em setTeamChange)
+  await new Promise(r => setTimeout(r, 1200));
+
+  setVal('setFormA', qs.get('formA') || '4-3-3');
+  setVal('setFormB', qs.get('formB') || '4-3-3');
+
+  // Auto-escala heuristica para PDF mode quando nao ha lineup explicito.
+  // Pega para cada slot o jogador do elenco que melhor casa com a posicao,
+  // ordenando por minutos jogados (titular).
+  const POS_ROLE = {
+    GK:'GK', CB:'CB', LCB:'CB', RCB:'CB', LB:'LB', LWB:'LB', RB:'RB', RWB:'RB',
+    DMF:'MID', LDMF:'MID', RDMF:'MID', LCMF:'MID', RCMF:'MID', AMF:'MID',
+    LAMF:'LW', LW:'LW', LWF:'LW', RAMF:'RW', RW:'RW', RWF:'RW',
+    CF:'ST', SS:'ST',
+  };
+  const autoEscalar = (side) => {
+    if (typeof SET_FORMATIONS === 'undefined' || typeof setAssignPlayer !== 'function') return;
+    const timeId = document.getElementById('setTeam'+side)?.value;
+    const team = (typeof setTeamCache !== 'undefined') ? setTeamCache[timeId] : null;
+    if (!team || !team.jogadores) return;
+    const formacao = setFormations[side];
+    const formationDef = SET_FORMATIONS[formacao];
+    if (!formationDef) return;
+
+    const usados = new Set();
+    Object.entries(formationDef).forEach(([slotId, slotDef]) => {
+      const role = slotDef.role;
+      // Encontra jogadores cuja primeira posicao mapeia para este role
+      const candidatos = team.jogadores.filter(p => {
+        if (usados.has(p.id)) return false;
+        const pos = (p.posicao || '').split(',')[0].trim();
+        return POS_ROLE[pos] === role;
+      });
+      // Ordena por minutos jogados (titular primeiro)
+      candidatos.sort((a, b) => {
+        const ma = (a.stats?.['Minutos jogados:'] || a.stats?.['Minutos jogados'] || 0);
+        const mb = (b.stats?.['Minutos jogados:'] || b.stats?.['Minutos jogados'] || 0);
+        return mb - ma;
+      });
+      const escolhido = candidatos[0];
+      if (escolhido) {
+        usados.add(escolhido.id);
+        setAssignPlayer(side, slotId, escolhido.id);
+        // Atualiza o select visualmente
+        const sel = document.getElementById(`setSel_${side}_${slotId}`);
+        if (sel) sel.value = escolhido.id;
+      }
+    });
+  };
+
+  const applyLineup = (side, lineupCsv) => {
+    if (!lineupCsv) {
+      autoEscalar(side);
+      return;
+    }
+    const ids = lineupCsv.split(',').map(s => s.trim()).filter(Boolean);
+    const formacao = setFormations[side];
+    const formationDef = (typeof SET_FORMATIONS !== 'undefined') ? SET_FORMATIONS[formacao] : null;
+    const slotIds = formationDef ? Object.keys(formationDef) : [];
+    ids.forEach((pid, idx) => {
+      const slotId = slotIds[idx];
+      if (slotId && typeof setAssignPlayer === 'function') setAssignPlayer(side, slotId, pid);
+    });
+  };
+  applyLineup('A', qs.get('lineupA'));
+  applyLineup('B', qs.get('lineupB'));
+
+  await new Promise(r => setTimeout(r, 400));
+
+  // Injeta header de PDF (escudo + titulo + marca) acima da analise
+  injectPdfHeader(qs);
+
+  // Seleciona setor
+  const setor = qs.get('setor') || 'visao_geral';
+  if (typeof setSelectSector === 'function') setSelectSector(setor);
+
+  // Aguarda render completar (setRunAnalysis e seus async fetches)
+  await new Promise(r => setTimeout(r, 2000));
+
+  // Marca pronto para Playwright capturar
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+  document.body.dataset.pdfReady = '1';
+}
+
+function injectPdfHeader(qs) {
+  const setorial = document.getElementById('setorial-view');
+  if (!setorial) return;
+  const teamAName = document.getElementById('setTeamA')?.selectedOptions[0]?.textContent || 'Time A';
+  const teamBName = document.getElementById('setTeamB')?.selectedOptions[0]?.textContent || 'Time B';
+  const setorLabels = {
+    time_x_time: '⚔ Time x Time',
+    corredor_e: '◀ Corredor Esquerdo',
+    corredor_d: '▶ Corredor Direito',
+    visao_ofensiva: '⚡ Visao Ofensiva',
+    visao_defensiva: '🛡 Visao Defensiva',
+    meio_ofensivo: '🎯 Meio Ofensivo',
+    meio_defensivo: '🔒 Meio Defensivo',
+    visao_geral: '📊 Visao Geral',
+  };
+  const setorKey = qs.get('setor') || 'visao_geral';
+  const setorLabel = setorLabels[setorKey] || setorKey;
+  const now = new Date().toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  const header = document.createElement('div');
+  header.className = 'set-pdf-header';
+  header.innerHTML =
+    '<img src="/static/escudos/botafogo.png" alt="Botafogo">' +
+    '<div class="titulo">' + escapeHtml(teamAName) + ' vs ' + escapeHtml(teamBName) + ' &nbsp;·&nbsp; ' + escapeHtml(setorLabel) + '</div>' +
+    '<div class="marca">BOTAFOGO ANALYTICS<span class="data">' + now + '</span></div>';
+  setorial.insertBefore(header, setorial.firstChild);
+}
+
+// ── Theme toggle ──
+function setupTheme() {
+  const saved = localStorage.getItem('portal-botafogo-theme');
+  if (saved === 'light') document.body.classList.add('light');
+  const btn = document.getElementById('btn-theme');
+  if (!btn) return;
+  btn.innerHTML = saved === 'light' ? '&#9790;' : '&#9788;';
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    const isLight = document.body.classList.contains('light');
+    localStorage.setItem('portal-botafogo-theme', isLight ? 'light' : 'dark');
+    btn.innerHTML = isLight ? '&#9790;' : '&#9788;';
+  });
+}
+
+// ── Navigation ──
+function setupNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = btn.dataset.panel;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + panel).classList.add('active');
+      if (panel === 'calendario') loadCalendario();
+      if (panel === 'campeonato') loadCampeonato();
+      if (panel === 'competicoes') loadCompeticoes();
+      if (panel === 'times') loadTimes();
+      // elenco removido — dados acessiveis via Times > Botafogo
+      if (panel === 'minutagem') loadMinutagem();
+      if (panel === 'dados') loadUploadStatus();
+    });
+  });
+
+  document.getElementById('btn-sync').addEventListener('click', doSync);
+}
+
+// ── Modals ──
+function setupModals() {
+  document.getElementById('modal-close').addEventListener('click', () => {
+    document.getElementById('modal-jogo').style.display = 'none';
+  });
+  document.getElementById('modal-novo-close').addEventListener('click', () => {
+    document.getElementById('modal-novo-jogo').style.display = 'none';
+  });
+  document.getElementById('btn-add-jogo').addEventListener('click', () => {
+    populateCompSelect();
+    document.getElementById('modal-novo-jogo').style.display = 'flex';
+  });
+  // Close on backdrop click
+  ['modal-jogo', 'modal-novo-jogo'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.classList.contains('modal')) e.target.style.display = 'none';
+    });
+  });
+}
+
+// ── Filters ──
+function setupFilters() {
+  document.getElementById('filtro-comp').addEventListener('change', renderCalendario);
+  document.getElementById('filtro-status').addEventListener('change', renderCalendario);
+}
+
+// ── Dashboard ──
+async function loadDashboard() {
+  try {
+    const res = await fetch('data/dashboard.json');
+    dashboardData = await res.json();
+    renderDashboard();
+  } catch (e) {
+    document.getElementById('proximo-content').innerHTML = '<span class="muted">Erro ao carregar dados. Execute /api/sync primeiro.</span>';
+  }
+}
+
+function renderDashboard() {
+  const d = dashboardData;
+
+  // Proximo Jogo
+  const el = document.getElementById('proximo-content');
+  if (d.proximo_jogo) {
+    const j = d.proximo_jogo;
+    const dataFmt = formatDate(j.data);
+    const hora = j.horario || '';
+    el.innerHTML = `
+      <div class="proximo-match">
+        <div>
+          <span class="proximo-local ${j.local || ''}">${(j.local || '').toUpperCase()}</span>
+        </div>
+        <div class="proximo-vs">BOTAFOGO  vs  ${j.adversario}</div>
+        <div class="proximo-meta">
+          <span class="proximo-date">${dataFmt}${hora ? ' · ' + hora : ''}</span>
+          <span class="proximo-comp">${compLabel(j.comp_id)} · Rodada ${j.rodada || '?'}</span>
+        </div>
+      </div>`;
+  } else {
+    el.innerHTML = '<span class="muted">Nenhum jogo agendado</span>';
+  }
+
+  // Ultimos Resultados
+  const listEl = document.getElementById('resultados-list');
+  if (d.ultimos_resultados && d.ultimos_resultados.length) {
+    listEl.innerHTML = d.ultimos_resultados.map(j => {
+      const placar = `${j.gols_bot}-${j.gols_adv}`;
+      const tipo = j.gols_bot > j.gols_adv ? 'vitoria' : j.gols_bot < j.gols_adv ? 'derrota' : 'empate';
+      return `
+        <div class="resultado-row" onclick="openJogo(${j.id})">
+          <span class="resultado-comp">${compShort(j.comp_id)}</span>
+          <span class="resultado-rodada">R${j.rodada || '?'}</span>
+          <span class="resultado-adversario">${j.adversario}</span>
+          <span class="resultado-placar ${tipo}">${placar}</span>
+          <span class="resultado-local muted">${(j.local || '').toUpperCase()}</span>
+          <div class="resultado-badges">
+            ${j.tem_prejogo ? '<span class="badge badge-pre">Pre</span>' : ''}
+            ${j.tem_posjogo ? '<span class="badge badge-pos">Pos</span>' : ''}
+          </div>
+        </div>`;
+    }).join('');
+  } else {
+    listEl.innerHTML = '<span class="muted">Nenhum resultado ainda</span>';
+  }
+
+  // Competicoes
+  const compsEl = document.getElementById('comps-grid');
+  if (d.competicoes && d.competicoes.length) {
+    competicoes = d.competicoes;
+    compsEl.innerHTML = d.competicoes.map(c => `
+      <div class="comp-card" onclick="navTo('competicoes')">
+        <div class="comp-name">${c.nome}</div>
+        <div class="comp-stats">
+          <div class="comp-stat">
+            <div class="comp-stat-val text-gold">${c.pontos || 0}</div>
+            <div class="comp-stat-label">Pontos</div>
+          </div>
+          <div class="comp-stat">
+            <div class="comp-stat-val text-green">${c.vitorias || 0}</div>
+            <div class="comp-stat-label">Vitorias</div>
+          </div>
+          <div class="comp-stat">
+            <div class="comp-stat-val">${c.encerrados || 0}</div>
+            <div class="comp-stat-label">Jogos</div>
+          </div>
+        </div>
+        <div class="comp-record">${c.vitorias || 0}V ${c.empates || 0}E ${c.derrotas || 0}D · ${c.gols_pro || 0} gols pro · ${c.gols_contra || 0} contra</div>
+      </div>`).join('');
+  }
+
+  // Relatorios
+  const relEl = document.getElementById('relatorios-info');
+  const r = d.relatorios || {};
+  relEl.innerHTML = `
+    <div class="rel-stat">
+      <span class="rel-stat-num text-blue">${r.prejogo || 0}</span>
+      <span class="rel-stat-label">Relatorios<br>Pre-Jogo</span>
+    </div>
+    <div class="rel-stat">
+      <span class="rel-stat-num text-green">${r.posjogo || 0}</span>
+      <span class="rel-stat-label">Relatorios<br>Pos-Jogo</span>
+    </div>
+    <a class="rel-portal-link" href="http://localhost:5070/" target="_blank" title="Abrir Portal Pos-Jogo (construcao de relatorios)">
+      <span class="rel-portal-icon">&#x2197;</span>
+      <span class="rel-portal-txt">Portal<br>Pos-Jogo</span>
+    </a>`;
+
+  // Populate filter
+  populateCompFilter();
+}
+
+// ── Calendario ──
+async function loadCalendario() {
+  try {
+    const res = await fetch('data/jogos.json');
+    allJogos = await res.json();
+    renderCalendario();
+  } catch (e) {
+    document.getElementById('calendario-list').innerHTML = '<span class="muted">Erro ao carregar jogos</span>';
+  }
+}
+
+function renderCalendario() {
+  const comp = document.getElementById('filtro-comp').value;
+  const status = document.getElementById('filtro-status').value;
+
+  let jogos = allJogos.filter(j => {
+    if (comp && j.comp_id !== comp) return false;
+    if (status && j.status !== status) return false;
+    return true;
+  });
+
+  jogos.sort((a, b) => {
+    const da = a.data || '9999-99-99';
+    const db = b.data || '9999-99-99';
+    return da.localeCompare(db);
+  });
+
+  const el = document.getElementById('calendario-list');
+  if (!jogos.length) {
+    el.innerHTML = '<span class="muted">Nenhum jogo encontrado</span>';
+    return;
+  }
+
+  let html = '';
+  let lastMonth = '';
+  jogos.forEach(j => {
+    const month = j.data ? j.data.substring(0, 7) : 'sem-data';
+    if (month !== lastMonth) {
+      lastMonth = month;
+      html += `<div class="cal-month-header">${formatMonth(month)}</div>`;
+    }
+
+    const placar = j.status === 'encerrado' ? `${j.gols_bot}-${j.gols_adv}` : (j.horario || '--');
+    const placarClass = j.status === 'encerrado'
+      ? (j.gols_bot > j.gols_adv ? 'text-green' : j.gols_bot < j.gols_adv ? 'text-red' : 'text-gold')
+      : 'muted';
+    const rc = j.rel_counts || {};
+    const hasPre = rc.prejogo > 0;
+    const hasCol = rc.posjogo_coletivo > 0;
+    const hasInd = rc.posjogo_individual > 0;
+    const hasFicha = rc.ficha > 0;
+
+    const cc = COMP_COLORS[j.comp_id] || { bg: 'rgba(90,112,144,0.1)', border: 'rgba(90,112,144,0.3)', color: '#5a7090', label: '?' };
+    const escudoSrc = getEscudoSrc(j.adversario);
+    const escudoHtml = escudoSrc ? `<img src="${escudoSrc}" class="cal-escudo" onerror="this.style.display='none'" alt="">` : '';
+    const faseLabel = j.fase ? `<span class="cal-fase">${j.fase}</span>` : '';
+
+    html += `
+      <div class="cal-item" id="cal-item-${j.id}" style="border-left:3px solid ${cc.color}">
+        <div class="cal-row" onclick="toggleCalItem(${j.id})">
+          <span class="cal-comp-badge" style="background:${cc.bg};color:${cc.color};border-color:${cc.border}">${cc.label}</span>
+          <span class="cal-date">${formatDate(j.data)}</span>
+          <span class="cal-rodada">${j.fase ? '' : 'R' + (j.rodada || '?')}</span>
+          ${escudoHtml}
+          <span class="cal-adversario">${j.adversario}</span>
+          ${faseLabel}
+          <span class="cal-placar ${placarClass}">${placar}</span>
+          <span class="cal-local">${(j.local || '').toUpperCase()}</span>
+          <span class="cal-spacer"></span>
+          <span class="cal-badges">
+            <span class="cal-badge badge-pre ${hasPre ? 'has' : ''}" onclick="event.stopPropagation();openCalTab(${j.id},'prejogo')">Pre</span>
+            <span class="cal-badge badge-col ${hasCol ? 'has' : ''}" onclick="event.stopPropagation();openCalTab(${j.id},'posjogo_coletivo')">Col</span>
+            <span class="cal-badge badge-ind ${hasInd ? 'has' : ''}" onclick="event.stopPropagation();openCalTab(${j.id},'posjogo_individual')">Ind</span>
+            <span class="cal-badge badge-ficha ${hasFicha ? 'has' : ''}" onclick="event.stopPropagation();openCalTab(${j.id},'ficha')">Ficha</span>
+          </span>
+          <span class="cal-chevron">&#9654;</span>
+        </div>
+        <div class="cal-expand" id="cal-expand-${j.id}">
+          <div class="cal-expand-grid">
+            <div><div class="cal-meta-label">Competicao</div><div class="cal-meta-val">${compLabel(j.comp_id)}</div></div>
+            <div><div class="cal-meta-label">Rodada / Fase</div><div class="cal-meta-val">${j.fase || 'Rodada ' + (j.rodada || '?')}</div></div>
+            <div><div class="cal-meta-label">Data</div><div class="cal-meta-val">${formatDate(j.data)}${j.horario ? ' · ' + j.horario : ''}</div></div>
+            <div><div class="cal-meta-label">Local</div><div class="cal-meta-val">${(j.local || '?').toUpperCase()}${j.estadio ? ' · ' + j.estadio : ''}</div></div>
+          </div>
+          <div class="cal-rel-tabs" id="cal-tabs-${j.id}">
+            <button class="cal-rel-tab active" data-tipo="prejogo" onclick="switchCalTab(${j.id},'prejogo')">Pre-Jogo<span class="tab-dot" style="background:${hasPre ? 'var(--blue)' : 'transparent'}"></span></button>
+            <button class="cal-rel-tab" data-tipo="posjogo_coletivo" onclick="switchCalTab(${j.id},'posjogo_coletivo')">Pos Coletivo<span class="tab-dot" style="background:${hasCol ? 'var(--green)' : 'transparent'}"></span></button>
+            <button class="cal-rel-tab" data-tipo="posjogo_individual" onclick="switchCalTab(${j.id},'posjogo_individual')">Pos Individual<span class="tab-dot" style="background:${hasInd ? 'var(--gold)' : 'transparent'}"></span></button>
+            <button class="cal-rel-tab" data-tipo="ficha" onclick="switchCalTab(${j.id},'ficha')">Ficha do Jogo</button>
+          </div>
+          <div class="cal-rel-content" id="cal-rel-${j.id}"><div class="cal-rel-empty">Carregando...</div></div>
+          <div class="cal-rel-upload">
+            <label class="cal-rel-upload-btn">
+              + PDF
+              <input type="file" accept=".pdf" style="display:none" onchange="uploadCalRel(${j.id}, this)">
+            </label>
+            <input type="text" class="cal-rel-nome-input" id="cal-nome-${j.id}" placeholder="Nome (opcional)">
+          </div>
+          <div class="cal-extract-links">
+            <span class="cal-extract-label">Extrair dados:</span>
+            <a href="http://localhost:5052/" target="_blank" class="cal-extract-link link-pre">Pre-Jogo</a>
+            <a href="http://localhost:5051/" target="_blank" class="cal-extract-link link-col">Pos Coletivo</a>
+            <a href="http://localhost:5070/" target="_blank" class="cal-extract-link link-ind">Pos Individual</a>
+          </div>
+        </div>
+      </div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ── Accordion toggle ──
+let expandedCalJogo = null;
+let calRelTipos = {}; // {jogoId: currentTipo}
+
+function toggleCalItem(jogoId) {
+  const item = document.getElementById('cal-item-' + jogoId);
+  if (!item) return;
+
+  if (item.classList.contains('expanded')) {
+    item.classList.remove('expanded');
+    expandedCalJogo = null;
+    return;
+  }
+
+  // Fechar anterior
+  if (expandedCalJogo) {
+    const prev = document.getElementById('cal-item-' + expandedCalJogo);
+    if (prev) prev.classList.remove('expanded');
+  }
+
+  item.classList.add('expanded');
+  expandedCalJogo = jogoId;
+  calRelTipos[jogoId] = 'prejogo';
+  loadCalRel(jogoId, 'prejogo');
+}
+
+function switchCalTab(jogoId, tipo) {
+  calRelTipos[jogoId] = tipo;
+  const tabs = document.querySelectorAll(`#cal-tabs-${jogoId} .cal-rel-tab`);
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.tipo === tipo));
+  loadCalRel(jogoId, tipo);
+}
+
+async function loadCalRel(jogoId, tipo) {
+  const el = document.getElementById('cal-rel-' + jogoId);
+  if (!el) return;
+
+  try {
+    const res = await fetch(API + `/api/jogos/${jogoId}/relatorios?tipo=${tipo}`);
+    const rels = await res.json();
+
+    if (!rels.length) {
+      const labels = {
+        'prejogo': 'Nenhum relatorio Pre-Jogo',
+        'posjogo_coletivo': 'Nenhum relatorio coletivo',
+        'posjogo_individual': 'Nenhum relatorio individual',
+        'ficha': 'Nenhuma ficha de jogo adicionada',
+      };
+      el.innerHTML = `<div class="cal-rel-empty">${labels[tipo] || 'Vazio'}</div>`;
+      return;
+    }
+
+    el.innerHTML = rels.map(r => `
+      <div class="cal-rel-item">
+        <span class="cal-rel-item-name">${r.nome}</span>
+        <span class="cal-rel-item-file">${r.filename}</span>
+        <a href="/api/jogos/${r.jogo_id}/relatorio/${r.id}" target="_blank" class="cal-rel-btn">Abrir</a>
+        <button class="cal-rel-btn cal-rel-btn-del" onclick="deleteCalRel(${r.jogo_id},${r.id})">X</button>
+      </div>`).join('');
+  } catch (e) {
+    el.innerHTML = '<div class="cal-rel-empty">Erro ao carregar</div>';
+  }
+}
+
+async function uploadCalRel(jogoId, input) {
+  if (!input.files.length) return;
+  const tipo = calRelTipos[jogoId] || 'prejogo';
+
+  const file = input.files[0];
+  const nome = document.getElementById('cal-nome-' + jogoId)?.value || '';
+  const fd = new FormData();
+  fd.append('file', file);
+  if (nome) fd.append('nome', nome);
+
+  try {
+    const res = await fetch(API + `/api/jogos/${jogoId}/upload/${tipo}`, { method: 'POST', body: fd });
+    if (res.ok) {
+      input.value = '';
+      const nomeInput = document.getElementById('cal-nome-' + jogoId);
+      if (nomeInput) nomeInput.value = '';
+      loadCalRel(jogoId, tipo);
+      // Atualizar dots de status
+      await refreshCalDots(jogoId);
+    }
+  } catch (e) {
+    console.error('Upload error:', e);
+  }
+}
+
+async function deleteCalRel(jogoId, relId) {
+  try {
+    await fetch(API + `/api/jogos/${jogoId}/relatorio/${relId}`, { method: 'DELETE' });
+    const tipo = calRelTipos[jogoId] || 'prejogo';
+    loadCalRel(jogoId, tipo);
+    await refreshCalDots(jogoId);
+  } catch (e) {
+    console.error('Delete error:', e);
+  }
+}
+
+function openCalTab(jogoId, tipo) {
+  const item = document.getElementById('cal-item-' + jogoId);
+  if (!item) return;
+  if (!item.classList.contains('expanded')) {
+    // Fechar anterior
+    if (expandedCalJogo) {
+      const prev = document.getElementById('cal-item-' + expandedCalJogo);
+      if (prev) prev.classList.remove('expanded');
+    }
+    item.classList.add('expanded');
+    expandedCalJogo = jogoId;
+  }
+  switchCalTab(jogoId, tipo);
+}
+
+async function refreshCalDots(jogoId) {
+  try {
+    const res = await fetch(API + '/api/jogos/' + jogoId);
+    const j = await res.json();
+    const idx = allJogos.findIndex(jj => jj.id === jogoId);
+    if (idx >= 0) {
+      const rels = j.relatorios || [];
+      allJogos[idx].rel_counts = {};
+      rels.forEach(r => { allJogos[idx].rel_counts[r.tipo] = (allJogos[idx].rel_counts[r.tipo] || 0) + 1; });
+    }
+    const item = document.getElementById('cal-item-' + jogoId);
+    if (!item) return;
+    const rc = (idx >= 0 ? allJogos[idx].rel_counts : {}) || {};
+    const badges = item.querySelectorAll('.cal-badge');
+    badges.forEach(d => {
+      if (d.classList.contains('badge-pre')) d.classList.toggle('has', (rc.prejogo || 0) > 0);
+      if (d.classList.contains('badge-col')) d.classList.toggle('has', (rc.posjogo_coletivo || 0) > 0);
+      if (d.classList.contains('badge-ind')) d.classList.toggle('has', (rc.posjogo_individual || 0) > 0);
+      if (d.classList.contains('badge-ficha')) d.classList.toggle('has', (rc.ficha || 0) > 0);
+    });
+  } catch (e) { /* silent */ }
+}
+
+// ── Competicoes Detail ──
+const COMP_ORDER = ['brasileiro_2026', 'sulamericana_2026', 'copa_do_brasil_2026', 'carioca_2026', 'libertadores_2026'];
+
+async function loadCompeticoes() {
+  try {
+    const res = await fetch('data/competicoes.json');
+    const compsRaw = await res.json();
+    const comps = compsRaw.sort((a, b) => {
+      const ia = COMP_ORDER.indexOf(a.id);
+      const ib = COMP_ORDER.indexOf(b.id);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    const el = document.getElementById('competicoes-detail');
+
+    let html = '';
+    for (const c of comps) {
+      // Buscar classificacao e jogos em paralelo
+      const [res2, resClass] = await Promise.all([
+        fetch('data/competicoes/' + c.id + '.json'),
+        fetch('data/classificacao/' + c.id + '.json'),
+      ]);
+      const detail = await res2.json();
+      const classif = await resClass.json();
+      const jogos = detail.jogos || [];
+
+      // Classificacao
+      let classHtml = '';
+      if (classif.length > 0) {
+        const rodRef = classif[0].rodada_ref || '?';
+        const isGrupo = c.tipo === 'continental' || c.tipo === 'copa';
+        const hasGols = classif.some(t => (t.gols_pro || 0) > 0 || (t.gols_contra || 0) > 0);
+        const showGols = isGrupo || hasGols;
+        const classTitle = isGrupo ? 'Classificacao do Grupo' : 'Classificacao';
+        const classRodada = isGrupo ? `rodada ${rodRef}` : `ate rodada ${rodRef}`;
+        classHtml = `
+          <div class="classif-section">
+            <div class="classif-title">${classTitle} <span class="classif-rodada">${classRodada}</span></div>
+            <table class="classif-table">
+              <thead><tr>
+                <th class="classif-pos">#</th>
+                <th class="classif-time">Time</th>
+                <th>P</th><th>J</th><th>V</th><th>E</th><th>D</th>${showGols ? '<th>GP</th><th>GC</th><th>SG</th>' : ''}
+              </tr></thead>
+              <tbody>
+                ${classif.map(t => {
+                  const isBota = t.time.toLowerCase().includes('botafogo');
+                  const cls = isBota ? 'classif-bota' : '';
+                  const sg = (t.gols_pro || 0) - (t.gols_contra || 0);
+                  return `<tr class="${cls}">
+                    <td class="classif-pos">${t.posicao}</td>
+                    <td class="classif-time"><a class="classif-link" onclick="navToTime('${t.time.replace(/'/g,"\\\'")}')">${t.time}</a></td>
+                    <td class="classif-pts">${t.pontos}</td>
+                    <td>${t.jogos}</td>
+                    <td>${t.vitorias}</td>
+                    <td>${t.empates}</td>
+                    <td>${t.derrotas}</td>${showGols ? `<td>${t.gols_pro||0}</td><td>${t.gols_contra||0}</td><td>${sg>=0?'+':''}${sg}</td>` : ''}
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      // Tabela de jogos do Botafogo
+      // Ordenar por rodada (R1, R2, R3... ou fase cronologica)
+      const jogosSorted = [...jogos].sort((a, b) => {
+        const ra = a.rodada || 999;
+        const rb = b.rodada || 999;
+        if (ra !== rb) return ra - rb;
+        const da = a.data || '9999-99-99';
+        const db = b.data || '9999-99-99';
+        return da.localeCompare(db);
+      });
+      const jogosHtml = jogosSorted.length ? `
+        <div class="comp-jogos-section">
+          <div class="classif-title">Jogos do Botafogo</div>
+          <table class="comp-jogos-table">
+            <thead><tr>
+              <th>Rod</th><th>Data</th><th>Adversario</th><th>Placar</th><th>Local</th>
+            </tr></thead>
+            <tbody>
+              ${jogosSorted.map(j => {
+                const placar = j.status === 'encerrado' ? `${j.gols_bot}-${j.gols_adv}` : '--';
+                const placarClass = j.status === 'encerrado'
+                  ? (j.gols_bot > j.gols_adv ? 'text-green' : j.gols_bot < j.gols_adv ? 'text-red' : 'text-gold')
+                  : 'muted';
+                return `<tr>
+                  <td class="muted">${j.fase || 'R' + (j.rodada || '?')}</td>
+                  <td>${formatDate(j.data)}</td>
+                  <td style="font-weight:600">${j.adversario}</td>
+                  <td class="${placarClass}" style="font-family:'IBM Plex Mono',monospace;font-weight:600">${placar}</td>
+                  <td class="muted">${(j.local || '').toUpperCase()}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>` : '';
+
+      html += `
+        <div class="comp-detail-card">
+          <div class="comp-detail-header">
+            <span class="comp-detail-name">${c.nome}</span>
+            <span class="comp-detail-badge">${c.n_times} times · Rodada ${c.rodada_atual || '?'}</span>
+          </div>
+          ${classHtml}
+          ${jogosHtml}
+        </div>`;
+    }
+    el.innerHTML = html || '<span class="muted">Nenhuma competicao encontrada</span>';
+  } catch (e) {
+    console.error('Erro competicoes:', e);
+    document.getElementById('competicoes-detail').innerHTML = '<span class="muted">Erro ao carregar competicoes</span>';
+  }
+}
+
+// ── Elenco ──
+function loadElenco() { /* removido na versao estatica */ }
+
+// ── Jogo Detail Modal ──
+let currentJogoId = null;
+let currentRelTipo = 'prejogo';
+
+async function openJogo(jogoId) {
+  try {
+    currentJogoId = jogoId;
+    const res = await fetch(API + '/api/jogos/' + jogoId);
+    const j = await res.json();
+
+    const placar = j.status === 'encerrado'
+      ? `${j.gols_bot} - ${j.gols_adv}`
+      : 'vs';
+
+    document.getElementById('modal-body').innerHTML = `
+      <div class="jogo-header">
+        <div class="jogo-teams" style="text-align:right">
+          <div class="jogo-team-name">BOTAFOGO</div>
+        </div>
+        <div class="jogo-placar">${placar}</div>
+        <div class="jogo-teams" style="text-align:left">
+          <div class="jogo-team-name">${j.adversario}</div>
+        </div>
+      </div>
+
+      <div class="jogo-meta">
+        <div class="jogo-meta-item">
+          <div class="jogo-meta-label">Competicao</div>
+          <div class="jogo-meta-val">${compLabel(j.comp_id)}</div>
+        </div>
+        <div class="jogo-meta-item">
+          <div class="jogo-meta-label">Rodada / Fase</div>
+          <div class="jogo-meta-val">${j.fase || 'Rodada ' + (j.rodada || '?')}</div>
+        </div>
+        <div class="jogo-meta-item">
+          <div class="jogo-meta-label">Data</div>
+          <div class="jogo-meta-val">${formatDate(j.data)}${j.horario ? ' · ' + j.horario : ''}</div>
+        </div>
+        <div class="jogo-meta-item">
+          <div class="jogo-meta-label">Local</div>
+          <div class="jogo-meta-val">${(j.local || '?').toUpperCase()}${j.estadio ? ' · ' + j.estadio : ''}</div>
+        </div>
+      </div>
+    `;
+
+    // Setup relatorio tabs
+    setupRelTabs();
+    currentRelTipo = 'prejogo';
+    document.querySelectorAll('.rel-tab').forEach(t => t.classList.toggle('active', t.dataset.tipo === 'prejogo'));
+    renderRelatorios(j.relatorios || []);
+
+    document.getElementById('modal-jogo').style.display = 'flex';
+  } catch (e) {
+    console.error('Erro ao abrir jogo:', e);
+  }
+}
+
+function setupRelTabs() {
+  document.querySelectorAll('.rel-tab').forEach(tab => {
+    tab.onclick = () => {
+      currentRelTipo = tab.dataset.tipo;
+      document.querySelectorAll('.rel-tab').forEach(t => t.classList.toggle('active', t === tab));
+      loadRelatoriosForTab();
+    };
+  });
+
+  // Upload handler
+  const fileInput = document.getElementById('rel-file');
+  fileInput.onchange = async () => {
+    if (!fileInput.files.length || !currentJogoId) return;
+    const file = fileInput.files[0];
+    const nome = document.getElementById('rel-nome').value || '';
+    const fd = new FormData();
+    fd.append('file', file);
+    if (nome) fd.append('nome', nome);
+
+    const listEl = document.getElementById('rel-list');
+    listEl.innerHTML = '<div class="rel-uploading">Enviando...</div>';
+
+    try {
+      const res = await fetch(API + `/api/jogos/${currentJogoId}/upload/${currentRelTipo}`, {
+        method: 'POST', body: fd
+      });
+      if (res.ok) {
+        document.getElementById('rel-nome').value = '';
+        fileInput.value = '';
+        loadRelatoriosForTab();
+      }
+    } catch (e) {
+      console.error('Upload error:', e);
+      listEl.innerHTML = '<div class="rel-empty">Erro no upload</div>';
+    }
+  };
+}
+
+async function loadRelatoriosForTab() {
+  if (!currentJogoId) return;
+  try {
+    const res = await fetch(API + `/api/jogos/${currentJogoId}/relatorios?tipo=${currentRelTipo}`);
+    const rels = await res.json();
+    renderRelatorios(rels);
+  } catch (e) {
+    document.getElementById('rel-list').innerHTML = '<div class="rel-empty">Erro ao carregar</div>';
+  }
+}
+
+function renderRelatorios(allRels) {
+  const rels = allRels.filter(r => r.tipo === currentRelTipo);
+  const el = document.getElementById('rel-list');
+
+  if (!rels.length) {
+    const labels = {
+      'prejogo': 'Nenhum relatorio Pre-Jogo adicionado',
+      'posjogo_coletivo': 'Nenhum relatorio coletivo adicionado',
+      'posjogo_individual': 'Nenhum relatorio individual adicionado',
+      'ficha': 'Nenhuma ficha de jogo adicionada'
+    };
+    el.innerHTML = `<div class="rel-empty">${labels[currentRelTipo]}</div>`;
+    return;
+  }
+
+  el.innerHTML = rels.map(r => `
+    <div class="rel-item">
+      <div class="rel-icon">&#x1F4C4;</div>
+      <div class="rel-item-info">
+        <div class="rel-item-name">${r.nome}</div>
+        <div class="rel-item-file">${r.filename}${r.criado_em ? ' · ' + formatDate(r.criado_em.substring(0, 10)) : ''}</div>
+      </div>
+      <div class="rel-item-actions">
+        <a href="/api/jogos/${r.jogo_id}/relatorio/${r.id}" target="_blank" class="rel-btn rel-btn-open">Abrir</a>
+        <button class="rel-btn rel-btn-del" onclick="deleteRel(${r.jogo_id}, ${r.id})">Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openJogoTab(jogoId, tipo) {
+  await openJogo(jogoId);
+  currentRelTipo = tipo;
+  document.querySelectorAll('.rel-tab').forEach(t => t.classList.toggle('active', t.dataset.tipo === tipo));
+  loadRelatoriosForTab();
+}
+
+async function deleteRel(jogoId, relId) {
+  try {
+    await fetch(API + `/api/jogos/${jogoId}/relatorio/${relId}`, { method: 'DELETE' });
+    loadRelatoriosForTab();
+  } catch (e) {
+    console.error('Delete error:', e);
+  }
+}
+
+// ── Sync ──
+function doSync() { alert('Disponivel apenas no portal local.'); }
+
+// ── Atualizacao de Dados ──
+function setupDashboardUploads() {
+  const wire = (btnId, inputId, handler) => {
+    const btn = document.getElementById(btnId);
+    const input = document.getElementById(inputId);
+    if (!btn || !input) return;
+    btn.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      if (input.files && input.files.length > 0) handler(input);
+    });
+  };
+  wire('btn-upload-elencos',     'input-elencos',     uploadElencos);
+  wire('btn-upload-skillcorner', 'input-skillcorner', uploadSkillcorner);
+  wire('btn-upload-teamstats',   'input-teamstats',   uploadTeamStats);
+
+  const btnAtualizar = document.getElementById('btn-dados-atualizar-resultados');
+  if (btnAtualizar) btnAtualizar.addEventListener('click', triggerAtualizarResultados);
+
+  const btnSync = document.getElementById('btn-dados-sync');
+  if (btnSync) btnSync.addEventListener('click', triggerSyncTudo);
+}
+
+function uploadsLog(msg, kind) {
+  const log = document.getElementById('uploads-log');
+  if (!log) return;
+  log.classList.add('visible');
+  const ts = new Date().toLocaleTimeString('pt-BR');
+  const row = document.createElement('div');
+  row.className = 'uploads-log-row' + (kind ? ' ' + kind : '');
+  row.innerHTML = '<span class="ts">' + ts + '</span>' + escapeHtml(msg);
+  log.prepend(row);
+  while (log.childElementCount > 50) log.lastChild.remove();
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function setUploadStatus(elId, msg, kind) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'upload-status' + (kind ? ' ' + kind : '');
+}
+
+function uploadElencos() { alert('Disponivel apenas no portal local.'); }
+
+async function uploadSkillcorner(input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+  setUploadStatus('status-skillcorner', 'Enviando ' + files.length + ' arquivo(s)…', 'busy');
+  uploadsLog('Iniciando upload SkillCorner: ' + files.length + ' arquivo(s)');
+  const fd = new FormData();
+  files.forEach(f => fd.append('files', f));
+  try {
+    const res = await fetch(API + '/api/upload/skillcorner', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok && data.status !== 'ok') {
+      throw new Error(data.error || 'Erro no servidor');
+    }
+    const ok = data.sucessos || 0;
+    const total = data.total || files.length;
+    const matched = data.jogadores_matched || 0;
+    const unmatched = data.jogadores_unmatched || 0;
+    setUploadStatus('status-skillcorner',
+      ok + '/' + total + ' arquivos · ' + matched + ' matched, ' + unmatched + ' nao-matched',
+      ok ? 'ok' : 'err');
+    (data.arquivos || []).forEach(r => {
+      if (r.erro) {
+        uploadsLog(r.arquivo + ': ' + r.erro, 'err');
+      } else {
+        const um = r.unmatched > 0 ? ' (' + r.unmatched + ' nao-matched: ' + (r.unmatched_names || []).slice(0, 3).join(', ') + (r.unmatched > 3 ? '…' : '') + ')' : '';
+        // amarelo (warn) quando ha unmatched parcial; verde (ok) quando 100% matched
+        const kind = r.unmatched > 0 ? 'warn' : 'ok';
+        uploadsLog(r.arquivo + ': ' + (r.time || '') + ' · ' + (r.matched || 0) + ' matched' + um, kind);
+      }
+    });
+    await loadUploadStatus();
+  } catch (e) {
+    setUploadStatus('status-skillcorner', 'Erro: ' + e.message, 'err');
+    uploadsLog('Falha em SkillCorner: ' + e.message, 'err');
+  } finally {
+    input.value = '';
+  }
+}
+
+function uploadTeamStats() { alert('Disponivel apenas no portal local.'); }
+
+async function triggerAtualizarResultados() {
+  const btn = document.getElementById('btn-dados-atualizar-resultados');
+  if (btn) btn.disabled = true;
+  uploadsLog('Atualizando resultados via FlashScore…');
+  try {
+    const res = await fetch(API + '/api/atualizar-resultados', { method: 'POST' });
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.error || 'Falha');
+    uploadsLog('Resultados atualizados', 'ok');
+    await loadDashboard();
+    const activePanel = document.querySelector('.nav-btn.active')?.dataset.panel;
+    if (activePanel === 'campeonato' && typeof loadCampeonato === 'function') loadCampeonato();
+  } catch (e) {
+    uploadsLog('Falha em atualizar resultados: ' + e.message, 'err');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function triggerSyncTudo() {
+  const btn = document.getElementById('btn-dados-sync');
+  if (btn) btn.disabled = true;
+  uploadsLog('Sincronizando dados de todos os portais…');
+  try {
+    await doSync();
+    uploadsLog('Sincronizacao concluida', 'ok');
+    await loadUploadStatus();
+  } catch (e) {
+    uploadsLog('Falha na sincronizacao: ' + e.message, 'err');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function loadUploadStatus() {
+  try {
+    const res = await fetch('data/upload-status.json');
+    if (!res.ok) return;
+    const s = await res.json();
+    const fmtDate = iso => {
+      if (!iso) return 'sem dados';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+      } catch { return iso; }
+    };
+    const elencos = s.elencos || {};
+    const sc = s.skillcorner || {};
+    const ts = s.team_stats || {};
+    const elMetaElencos = document.getElementById('meta-elencos');
+    if (elMetaElencos) {
+      elMetaElencos.innerHTML =
+        (elencos.jogadores || 0) + ' jogadores · ' + (elencos.times || 0) + ' times<br>' +
+        'Ultima: ' + fmtDate(elencos.mtime);
+    }
+    const elMetaSC = document.getElementById('meta-skillcorner');
+    if (elMetaSC) {
+      elMetaSC.innerHTML =
+        (sc.jogadores_com_dados || 0) + ' jogadores com dados<br>' +
+        'Ultima: ' + fmtDate(sc.mtime);
+    }
+    const elMetaTS = document.getElementById('meta-teamstats');
+    if (elMetaTS) {
+      elMetaTS.innerHTML =
+        (ts.arquivos || []).length + ' arquivos · ' + (ts.registros || 0) + ' jogos<br>' +
+        'Ultima: ' + fmtDate(ts.mtime_max);
+    }
+  } catch (e) {
+    console.error('upload status:', e);
+  }
+}
+
+// ── PDF Export (botao masthead) ──
+function setupPdfButton() {
+  const btn = document.getElementById('btn-pdf-current');
+  if (!btn) return;
+  btn.addEventListener('click', openPdfExportModal);
+}
+
+function pdfRelatoriosDisponiveis() {
+  const items = [
+    { id: 'dashboard',  rota: 'dashboard',  titulo: 'Dashboard',          desc: 'Visao geral: proximo jogo, ultimos resultados e competicoes', filtros: () => ({}) },
+    { id: 'calendario', rota: 'calendario', titulo: 'Calendario de Jogos', desc: 'Lista de jogos com filtros aplicados',
+      filtros: () => ({
+        comp:   document.getElementById('filtro-comp')?.value || '',
+        status: document.getElementById('filtro-status')?.value || '',
+      }),
+    },
+    { id: 'campeonato', rota: 'campeonato', titulo: 'Campeonato Brasileiro', desc: 'Classificacao + jogos da rodada',
+      filtros: () => ({
+        comp_id: 'brasileiro_2026',
+        rodada:  (typeof campRodada !== 'undefined' ? campRodada : '') || '',
+      }),
+    },
+    { id: 'minutagem',  rota: 'minutagem',  titulo: 'Controle de Jogos',  desc: 'Tabela de minutagem (filtros aplicados)',
+      filtros: () => ({
+        q:    document.getElementById('minutagem-search')?.value || '',
+        pos:  document.getElementById('minutagem-filtro-pos')?.value || '',
+        time: document.getElementById('minutagem-filtro-time')?.value || '',
+      }),
+    },
+    { id: 'time',       rota: '',           titulo: 'Detalhe de Time',    desc: 'Elenco e indicadores do time selecionado em Times',
+      filtros: () => ({}),
+      compute: () => {
+        const id = (typeof currentTimeId !== 'undefined' && currentTimeId) || null;
+        return id ? { rota: 'time/' + id } : { disabled: 'Abra um time em Times > [card] para liberar' };
+      },
+    },
+    { id: 'team-stats', rota: '',           titulo: 'Team Stats (jogo a jogo)', desc: 'Stats agregadas com filtros do time',
+      filtros: () => ({}),
+      compute: () => {
+        const id = (typeof currentTimeId !== 'undefined' && currentTimeId) || null;
+        return id ? { rota: 'team-stats/' + id, params: {
+          temporada:  document.getElementById('time-filtro-temporada')?.value || '',
+          competicao: document.getElementById('time-filtro-competicao')?.value || '',
+          local:      document.getElementById('time-filtro-local')?.value || '',
+        } } : { disabled: 'Abra um time em Times > [card] e a aba Analise de Dados' };
+      },
+    },
+    { id: 'benchmarks', rota: 'benchmarks', titulo: 'Benchmarks por Posicao', desc: 'Media/max/min e top players por posicao',
+      filtros: () => ({
+        posicao: document.getElementById('benchmark-pos-select')?.value || '',
+      }),
+      compute: () => {
+        const sel = document.getElementById('benchmark-pos-select');
+        return sel?.value ? null : { disabled: 'Abra Times > Benchmarks por Posicao e escolha uma posicao' };
+      },
+    },
+    { id: 'competicao', rota: '',           titulo: 'Competicao Especifica', desc: 'Resumo de uma competicao + jogos',
+      filtros: () => ({}),
+      compute: () => {
+        const sel = document.getElementById('filtro-comp');
+        const id = sel?.value;
+        return id ? { rota: 'competicao/' + id } : { disabled: 'Selecione uma competicao em Calendario > filtro' };
+      },
+    },
+    { id: 'setorial',   rota: 'setorial',   titulo: 'Analise Setorial',   desc: 'Comparativo de 2 times com escalacao',
+      filtros: () => {
+        const ta = document.getElementById('setTeamA')?.value || '';
+        const tb = document.getElementById('setTeamB')?.value || '';
+        const f = {
+          timeA: ta, timeB: tb,
+          formA: document.getElementById('setFormA')?.value || '',
+          formB: document.getElementById('setFormB')?.value || '',
+          temporada:  document.getElementById('setFilterTemporada')?.value || '',
+          competicao: document.getElementById('setFilterCompeticao')?.value || '',
+          local:      document.getElementById('setFilterLocal')?.value || '',
+          limitA: document.getElementById('setLimitA')?.value || '',
+          limitB: document.getElementById('setLimitB')?.value || '',
+        };
+        if (typeof setStateLineupSerialize === 'function') {
+          const ser = setStateLineupSerialize();
+          if (ser) Object.assign(f, ser);
+        }
+        return f;
+      },
+      compute: () => {
+        const ta = document.getElementById('setTeamA')?.value;
+        const tb = document.getElementById('setTeamB')?.value;
+        return (ta && tb) ? null : { disabled: 'Abra Times > Analise Setorial e escolha 2 times' };
+      },
+    },
+  ];
+  return items;
+}
+
+function openPdfExportModal() {
+  let modal = document.getElementById('modal-pdf-export');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'modal-pdf-export';
+    modal.className = 'modal';
+    modal.innerHTML =
+      '<div class="modal-content modal-wide">' +
+      '  <button class="modal-close" id="modal-pdf-close">&times;</button>' +
+      '  <h3 class="modal-title">Exportar Relatorio em PDF</h3>' +
+      '  <div class="muted" style="font-size:11px;margin-bottom:10px">Os filtros aplicados na tela atual sao usados automaticamente quando aplicavel.</div>' +
+      '  <div class="modal-pdf-list" id="modal-pdf-list"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target.classList.contains('modal')) modal.style.display = 'none'; });
+    document.getElementById('modal-pdf-close').addEventListener('click', () => modal.style.display = 'none');
+  }
+
+  const list = document.getElementById('modal-pdf-list');
+  list.innerHTML = '';
+  pdfRelatoriosDisponiveis().forEach(item => {
+    const compute = item.compute ? item.compute() : null;
+    const disabledMsg = compute && compute.disabled;
+    const rota = compute && compute.rota ? compute.rota : item.rota;
+    const params = compute && compute.params ? compute.params : item.filtros();
+    const filterPreview = params && Object.keys(params).filter(k => params[k]).map(k => k + '=' + params[k]).join(' · ');
+
+    const div = document.createElement('div');
+    div.className = 'modal-pdf-item' + (disabledMsg ? ' disabled' : '');
+    div.innerHTML =
+      '<div class="modal-pdf-item-title">' + escapeHtml(item.titulo) + '</div>' +
+      '<div class="modal-pdf-item-desc">' + escapeHtml(item.desc) + '</div>' +
+      (disabledMsg
+        ? '<div class="modal-pdf-item-filters err" style="color:var(--red)">' + escapeHtml(disabledMsg) + '</div>'
+        : (filterPreview ? '<div class="modal-pdf-item-filters">' + escapeHtml(filterPreview) + '</div>' : ''));
+    if (!disabledMsg) {
+      div.addEventListener('click', () => {
+        modal.style.display = 'none';
+        downloadPdf(rota, params, item.id);
+      });
+    }
+    list.appendChild(div);
+  });
+
+  modal.style.display = 'flex';
+}
+
+async function downloadPdf(rota, params, filenameHint) {
+  const btn = document.getElementById('btn-pdf-current');
+  if (btn) btn.classList.add('generating');
+  try {
+    const qs = params ? new URLSearchParams(Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v !== '' && v != null)
+    )).toString() : '';
+    const url = API + '/api/pdf/' + rota + (qs ? '?' + qs : '');
+    const res = await fetch(url);
+    if (!res.ok) {
+      let msg = 'HTTP ' + res.status;
+      try { const j = await res.json(); msg = j.error || msg; } catch {}
+      throw new Error(msg);
+    }
+    const blob = await res.blob();
+    const cd = res.headers.get('content-disposition') || '';
+    const m = /filename="?([^";]+)"?/i.exec(cd);
+    const filename = (m && m[1]) || (filenameHint + '-' + new Date().toISOString().slice(0,10) + '.pdf');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+  } catch (e) {
+    alert('Falha ao gerar PDF: ' + e.message);
+  } finally {
+    if (btn) btn.classList.remove('generating');
+  }
+}
+
+// ── Form Novo Jogo ──
+function setupFormNovoJogo() {
+  document.getElementById('form-novo-jogo').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {
+      comp_id: document.getElementById('nj-comp').value,
+      rodada: parseInt(document.getElementById('nj-rodada').value) || null,
+      adversario: document.getElementById('nj-adversario').value,
+      data: document.getElementById('nj-data').value || null,
+      horario: document.getElementById('nj-horario').value || null,
+      local: document.getElementById('nj-local').value,
+      estadio: document.getElementById('nj-estadio').value || null,
+    };
+    try {
+      const res = await fetch(API + '/api/jogos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        document.getElementById('modal-novo-jogo').style.display = 'none';
+        document.getElementById('form-novo-jogo').reset();
+        await loadDashboard();
+      }
+    } catch (e) {
+      console.error('Erro ao criar jogo:', e);
+    }
+  });
+}
+
+function populateCompSelect() {
+  const sel = document.getElementById('nj-comp');
+  sel.innerHTML = '';
+  (competicoes.length ? competicoes : []).forEach(c => {
+    sel.innerHTML += `<option value="${c.id}">${c.nome}</option>`;
+  });
+}
+
+function populateCompFilter() {
+  const sel = document.getElementById('filtro-comp');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Todas as competicoes</option>';
+  (competicoes.length ? competicoes : []).forEach(c => {
+    sel.innerHTML += `<option value="${c.id}">${c.nome}</option>`;
+  });
+  sel.value = current;
+}
+
+// ── Helpers ──
+function navTo(panel) {
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.panel === panel);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + panel).classList.add('active');
+  if (panel === 'calendario') loadCalendario();
+  if (panel === 'competicoes') loadCompeticoes();
+  if (panel === 'elenco') loadElenco();
+}
+
+function compLabel(id) {
+  const map = {
+    'brasileiro_2026': 'Campeonato Brasileiro Serie A 2026',
+    'sulamericana_2026': 'Copa Sul-Americana 2026',
+    'copa_do_brasil_2026': 'Copa do Brasil 2026',
+    'carioca_2026': 'Campeonato Carioca 2026',
+    'libertadores_2026': 'Libertadores 2026 (Fase Previa)',
+  };
+  return map[id] || id || '?';
+}
+
+function compShort(id) {
+  const cc = COMP_COLORS[id];
+  return cc ? cc.label : '?';
+}
+
+function formatDate(d) {
+  if (!d) return '--';
+  const parts = d.split('-');
+  if (parts.length !== 3) return d;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function formatMonth(ym) {
+  if (!ym || ym === 'sem-data') return 'SEM DATA';
+  const meses = ['', 'Janeiro', 'Fevereiro', 'Marco', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+  const [y, m] = ym.split('-');
+  return `${meses[parseInt(m)] || '?'} ${y}`;
+}
+
+// ── Times ──
+function loadTimes() { /* removido na versao estatica */ }
+
+async function openTimeDetalhe(timeId) {
+  try {
+    const res = await fetch(API + '/api/times/' + timeId);
+    const t = await res.json();
+    const jogadores = t.jogadores || [];
+
+    document.getElementById('times-grid').style.display = 'none';
+    const el = document.getElementById('time-detalhe');
+    el.style.display = 'block';
+
+    const escudoSrc = t.escudo ? `/static/escudos/${t.escudo}.png` : null;
+    const escudoHtml = escudoSrc ? `<img src="${escudoSrc}" class="time-detalhe-escudo" onerror="this.style.display='none'">` : '';
+
+    // Agrupar por posicao ajustada
+    const grupos = {};
+    jogadores.forEach(j => {
+      const g = j.pos_ajustada || 'OUTROS';
+      if (!grupos[g]) grupos[g] = [];
+      grupos[g].push(j);
+    });
+    const grupoOrdem = ['GOLEIRO','ZAGUEIRO DIREITO','ZAGUEIRO ESQUERDO','ZAGUEIRO','LATERAL DIREITO','LATERAL ESQUERDO','VOLANTE','MEDIO','MEIA ATACANTE','EXTREMO DIREITO','EXTREMO ESQUERDO','ATACANTE','OUTROS'];
+
+    // Buscar benchmarks para cada posicao usada
+    const benchCache = {};
+    const posUsadas = [...new Set(jogadores.map(j => j.pos_ajustada).filter(Boolean))];
+    await Promise.all(posUsadas.map(async p => {
+      try {
+        const r = await fetch(API + '/api/benchmarks?posicao=' + encodeURIComponent(p));
+        benchCache[p] = await r.json();
+      } catch(e) { benchCache[p] = {media:{},max:{},min:{},top:{}}; }
+    }));
+
+    let jogadoresHtml = '';
+    grupoOrdem.forEach(g => {
+      if (!grupos[g]) return;
+      jogadoresHtml += `<div class="time-grupo-label">${g}</div>`;
+      jogadoresHtml += `<div class="time-jogadores-grid">`;
+      jogadoresHtml += grupos[g].map(j => {
+        const s = j.stats || {};
+        const isGK = (j.posicao || '').includes('GK');
+        const bench = benchCache[j.pos_ajustada] || {media:{},max:{},min:{},top:{}};
+
+        // Stats resumo
+        const partidas = s['Partidas jogadas'] ?? '--';
+        const gols = s['Golos'] ?? '--';
+        const assists = s['Assistências'] ?? '--';
+
+        // Stat line com barra comparativa vs media/max
+        const fmtNum = (n) => typeof n === 'number' ? (Number.isInteger(n) ? String(n) : n.toFixed(2)) : String(n);
+
+        const statLine = (label, val, statKey) => {
+          if (val === undefined || val === null || val === '') return '';
+          const v = fmtNum(val);
+          const avg = bench.media[statKey];
+          const mx = bench.max[statKey];
+          const mn = bench.min[statKey];
+          const tp = bench.top[statKey];
+
+          if (typeof val === 'number' && typeof mx === 'number' && mx > 0) {
+            const lo = (typeof mn === 'number') ? mn : 0;
+            const range = mx - lo || 1;
+            const pct = Math.max(0, Math.min(100, ((val - lo) / range) * 100));
+            const avgPct = typeof avg === 'number' ? Math.max(0, Math.min(100, ((avg - lo) / range) * 100)) : 0;
+            // Chip do jogador fica dentro da barra — clamp generoso para nao tocar os numeros MIN/MAX
+            const chipPct = Math.max(16, Math.min(84, pct));
+            const chipAvgPct = Math.max(6, Math.min(94, avgPct));
+            const isMax = val >= mx * 0.99;
+            const aboveAvg = typeof avg === 'number' ? val >= avg : true;
+            const color = isMax ? 'var(--bench-blue)' : (aboveAvg ? 'var(--green)' : 'var(--red)');
+            const avgFmt = typeof avg === 'number' ? fmtNum(avg) : '';
+            const mxFmt = fmtNum(mx);
+            const mnFmt = typeof mn === 'number' ? fmtNum(mn) : fmtNum(lo);
+
+            const tip = tp ? `Melhor: ${mxFmt} — ${tp}` : '';
+
+            return `<div class="stat-row-v2" title="${tip}">
+              <span class="stat-label">${label}</span>
+              <span class="stat-num-min">${mnFmt}</span>
+              <span class="stat-bar-wrap">
+                <span class="stat-bar-track">
+                  <span class="stat-bar-fill-v2" style="width:${pct}%;background:${color}"></span>
+                  ${avgFmt ? `<span class="stat-bar-avg-line" style="left:${avgPct}%"></span>` : ''}
+                </span>
+                <span class="stat-val-above" style="left:${chipPct}%;background:${color}">${v}</span>
+                ${avgFmt ? `<span class="stat-avg-below" style="left:${chipAvgPct}%">${avgFmt}</span>` : ''}
+              </span>
+              <span class="stat-num-max">${mxFmt}</span>
+            </div>`;
+          }
+          return `<div class="stat-row-v2 no-bar"><span class="stat-label">${label}</span><span class="stat-val-plain">${v}</span></div>`;
+        };
+
+        let detailHtml = '';
+
+        // Info geral inline (vai no header expandido, nao como grupo)
+        const valor = s['Valor de mercado'] ? `€${(s['Valor de mercado']/1000000).toFixed(1)}M` : null;
+        const minutos = s['Minutos jogados:'] ?? s['Minutos jogados'] ?? '--';
+        const altura = s['Altura'] ? `${s['Altura']}cm` : null;
+        const peso = s['Peso'] ? `${s['Peso']}kg` : null;
+        const pe = s['Pé'] || null;
+        const contrato = s['Contrato termina'] || null;
+
+        const geralChips = [
+          `${partidas} jogos`,
+          `${minutos} min`,
+          gols != '--' ? `${gols} gols` : null,
+          assists != '--' ? `${assists} assists` : null,
+          valor,
+          altura,
+          peso,
+          pe,
+          contrato ? `contrato ${contrato}` : null,
+        ].filter(Boolean);
+
+        // 1. Defesa
+        detailHtml += `<div class="stat-group"><div class="stat-group-title">Defesa</div>`;
+        detailHtml += statLine('Acoes def/90', s['Ações defensivas com êxito/90'], 'Ações defensivas com êxito/90');
+        detailHtml += statLine('Duelos def/90', s['Duelos defensivos/90'], 'Duelos defensivos/90');
+        detailHtml += statLine('Duelos def%', s['Duelos defensivos ganhos, %'], 'Duelos defensivos ganhos, %');
+        detailHtml += statLine('Aereos/90', s['Duelos aérios/90'], 'Duelos aérios/90');
+        detailHtml += statLine('Aereos%', s['Duelos aéreos ganhos, %'], 'Duelos aéreos ganhos, %');
+        detailHtml += statLine('Intercecoes/90', s['Interseções/90'], 'Interseções/90');
+        detailHtml += statLine('Cortes/90', s['Cortes/90'], 'Cortes/90');
+        detailHtml += `</div>`;
+
+        // 2. Passes
+        detailHtml += `<div class="stat-group"><div class="stat-group-title">Passes</div>`;
+        detailHtml += statLine('Passes/90', s['Passes/90'], 'Passes/90');
+        detailHtml += statLine('Passes%', s['Passes certos, %'], 'Passes certos, %');
+        detailHtml += statLine('Progressivos/90', s['Passes progressivos/90'], 'Passes progressivos/90');
+        detailHtml += statLine('Longos/90', s['Passes longos/90'], 'Passes longos/90');
+        detailHtml += statLine('Longos%', s['Passes longos certos, %'], 'Passes longos certos, %');
+        detailHtml += statLine('Chave/90', s['Passes chave/90'], 'Passes chave/90');
+        detailHtml += statLine('Cruzamentos/90', s['Cruzamentos/90'], 'Cruzamentos/90');
+        detailHtml += `</div>`;
+
+        // 3. Ataque
+        detailHtml += `<div class="stat-group"><div class="stat-group-title">Ataque</div>`;
+        detailHtml += statLine('Remates/90', s['Remates/90'], 'Remates/90');
+        detailHtml += statLine('Remates baliza%', s['Remates à baliza, %'], 'Remates à baliza, %');
+        detailHtml += statLine('Dribles/90', s['Dribles/90'], 'Dribles/90');
+        detailHtml += statLine('Dribles%', s['Dribles com sucesso, %'], 'Dribles com sucesso, %');
+        detailHtml += statLine('Toques area/90', s['Toques na área/90'], 'Toques na área/90');
+        detailHtml += statLine('Duelos ofens/90', s['Duelos ofensivos/90'], 'Duelos ofensivos/90');
+        detailHtml += statLine('Corridas prog/90', s['Corridas progressivas/90'], 'Corridas progressivas/90');
+        detailHtml += `</div>`;
+
+        // 4. DGP (Direct Goal Participation)
+        detailHtml += `<div class="stat-group"><div class="stat-group-title">DGP</div>`;
+        detailHtml += statLine('Gols/90', s['Golos/90'], 'Golos/90');
+        detailHtml += statLine('xG/90', s['Golos esperados/90'], 'Golos esperados/90');
+        detailHtml += statLine('NP Gols/90', s['Golos sem ser por penálti/90'], 'Golos sem ser por penálti/90');
+        detailHtml += statLine('Assists/90', s['Assistências/90'], 'Assistências/90');
+        detailHtml += statLine('xA/90', s['Assistências esperadas/90'], 'Assistências esperadas/90');
+        detailHtml += statLine('2a Assist/90', s['Segundas assistências/90'], 'Segundas assistências/90');
+        detailHtml += statLine('3a Assist/90', s['Terceiras assistências/90'], 'Terceiras assistências/90');
+        detailHtml += `</div>`;
+
+        // 5. Dados Fisicos (SkillCorner)
+        const hasSC = s['SC_Distancia/90'] !== undefined;
+        if (hasSC) {
+          detailHtml += `<div class="stat-group"><div class="stat-group-title">Dados Fisicos</div>`;
+          detailHtml += statLine('PSV-99', s['SC_PSV99'], 'SC_PSV99');
+          detailHtml += statLine('Distancia/90', s['SC_Distancia/90'], 'SC_Distancia/90');
+          detailHtml += statLine('M/min', s['SC_M/min'], 'SC_M/min');
+          detailHtml += statLine('HSR Dist/90', s['SC_HSR_Dist/90'], 'SC_HSR_Dist/90');
+          detailHtml += statLine('HSR Count/90', s['SC_HSR_Count/90'], 'SC_HSR_Count/90');
+          detailHtml += statLine('Sprint Dist/90', s['SC_Sprint_Dist/90'], 'SC_Sprint_Dist/90');
+          detailHtml += statLine('Sprint Count/90', s['SC_Sprint_Count/90'], 'SC_Sprint_Count/90');
+          detailHtml += statLine('HI Dist/90', s['SC_HI_Dist/90'], 'SC_HI_Dist/90');
+          detailHtml += statLine('Acel Alta/90', s['SC_Acel_Alta/90'], 'SC_Acel_Alta/90');
+          detailHtml += statLine('Desacel Alta/90', s['SC_Desacel_Alta/90'], 'SC_Desacel_Alta/90');
+          detailHtml += statLine('Mud Direcao/90', s['SC_Mudanca_Direcao/90'], 'SC_Mudanca_Direcao/90');
+          detailHtml += `</div>`;
+        }
+
+        // 6. Goleiro (se GK)
+        if (isGK) {
+          detailHtml += `<div class="stat-group"><div class="stat-group-title">Goleiro</div>`;
+          detailHtml += statLine('Defesas%', s['Defesas, %'], 'Defesas, %');
+          detailHtml += statLine('Gols sofr/90', s['Golos sofridos/90'], 'Golos sofridos/90');
+          detailHtml += statLine('xGA/90', s['Golos sofridos esperados/90'], 'Golos sofridos esperados/90');
+          detailHtml += statLine('Clean sheets', s['Jogos sem sofrer golos'], 'Jogos sem sofrer golos');
+          detailHtml += statLine('Saidas/90', s['Saídas/90'], 'Saídas/90');
+          detailHtml += `</div>`;
+        }
+
+        return `
+        <div class="time-jogador-card" onclick="this.classList.toggle('expanded')">
+          <div class="time-jogador-header">
+            <div>
+              <div class="time-jogador-nome">${j.nome}</div>
+              <div class="time-jogador-info">
+                <span class="time-jogador-pos">${j.posicao || ''}</span>
+                ${j.idade ? `<span>${j.idade} anos</span>` : ''}
+                ${j.nacionalidade ? `<span>${j.nacionalidade}</span>` : ''}
+              </div>
+            </div>
+            <div class="time-jogador-resumo">
+              <span class="stat-mini" title="Jogos">${partidas}J</span>
+              <span class="stat-mini" title="Gols">${gols}G</span>
+              <span class="stat-mini" title="Assists">${assists}A</span>
+            </div>
+          </div>
+          <div class="time-jogador-geral">
+            ${geralChips.map(c => `<span class="geral-chip">${c}</span>`).join('')}
+          </div>
+          <div class="time-jogador-stats">
+            ${detailHtml}
+          </div>
+        </div>`;
+      }).join('');
+      jogadoresHtml += `</div>`;
+    });
+
+    el.innerHTML = `
+      <button class="time-voltar" onclick="loadTimes()">&#8592; Todos os Times</button>
+      <div class="time-detalhe-header">
+        ${escudoHtml}
+        <div>
+          <div class="time-detalhe-nome">${t.nome}</div>
+          <div class="time-detalhe-meta">${jogadores.length} jogadores</div>
+        </div>
+      </div>
+      <div class="time-subabas">
+        <button class="time-subaba active" data-aba="elenco" onclick="showTimeAba(${t.id}, 'elenco')">Elenco</button>
+        <button class="time-subaba" data-aba="analise" onclick="showTimeAba(${t.id}, 'analise')">Analise de Dados</button>
+      </div>
+      <div id="time-aba-elenco" class="time-aba-content">
+        <div class="time-elenco">
+          ${jogadoresHtml}
+        </div>
+      </div>
+      <div id="time-aba-analise" class="time-aba-content" style="display:none">
+        <div class="muted" style="padding:20px">Carregando...</div>
+      </div>
+    `;
+  } catch (e) {
+    console.error('Erro time:', e);
+  }
+}
+
+// ── Time - Subabas (Elenco / Analise) ──
+function showTimeAba(timeId, aba) {
+  document.querySelectorAll('.time-subaba').forEach(b => {
+    b.classList.toggle('active', b.dataset.aba === aba);
+  });
+  document.getElementById('time-aba-elenco').style.display = aba === 'elenco' ? '' : 'none';
+  document.getElementById('time-aba-analise').style.display = aba === 'analise' ? '' : 'none';
+  if (aba === 'analise') {
+    loadTimeAnalise(timeId, {});
+  }
+}
+
+// Estado de filtros de analise por time
+const _teamStatsState = {};
+
+async function loadTimeAnalise(timeId, filtros) {
+  const el = document.getElementById('time-aba-analise');
+  if (!el) return;
+
+  // Merge com estado anterior
+  const prev = _teamStatsState[timeId] || {};
+  const state = { ...prev, ...filtros };
+  _teamStatsState[timeId] = state;
+
+  const qs = new URLSearchParams();
+  if (state.temporada) qs.set('temporada', state.temporada);
+  if (state.competicao) qs.set('competicao', state.competicao);
+  if (state.local) qs.set('local', state.local);
+
+  el.innerHTML = `<div class="muted" style="padding:20px">Carregando...</div>`;
+  try {
+    const res = await fetch(`${API}/api/times/${timeId}/team-stats?${qs.toString()}`);
+    const data = await res.json();
+    renderTimeAnalise(timeId, data);
+  } catch (e) {
+    el.innerHTML = `<div class="muted" style="padding:20px">Erro: ${e.message}</div>`;
+  }
+}
+
+function renderTimeAnalise(timeId, data) {
+  const el = document.getElementById('time-aba-analise');
+  if (!el) return;
+  const { filtros_disponiveis: filtros, filtros_aplicados: aplicados, agregado, jogos } = data;
+  const state = _teamStatsState[timeId] || {};
+
+  // --- Filtros ---
+  const tempOpts = ['<option value="">Todas</option>']
+    .concat(filtros.temporadas.map(t => `<option value="${t}" ${String(state.temporada) === String(t) ? 'selected' : ''}>${t}</option>`))
+    .join('');
+  const compOpts = ['<option value="">Todas</option>']
+    .concat(filtros.competicoes.map(c => `<option value="${c}" ${state.competicao === c ? 'selected' : ''}>${c}</option>`))
+    .join('');
+  const locais = [['', 'Todos'], ['casa', 'Casa'], ['fora', 'Fora']];
+  const localOpts = locais.map(([v, l]) => `<option value="${v}" ${(state.local || '') === v ? 'selected' : ''}>${l}</option>`).join('');
+
+  const filtrosHtml = `
+    <div class="analise-filtros">
+      <div class="filtro-group">
+        <label>Temporada</label>
+        <select id="an-temp-${timeId}" class="select-filtro">${tempOpts}</select>
+      </div>
+      <div class="filtro-group">
+        <label>Competicao</label>
+        <select id="an-comp-${timeId}" class="select-filtro">${compOpts}</select>
+      </div>
+      <div class="filtro-group">
+        <label>Local</label>
+        <select id="an-loc-${timeId}" class="select-filtro">${localOpts}</select>
+      </div>
+      <button class="btn-limpar" onclick="limparTimeFiltros(${timeId})">Limpar</button>
+    </div>
+  `;
+
+  // --- Resumo ---
+  const r = agregado.resultado;
+  const n = agregado.n_jogos;
+  const pctV = n ? Math.round((r.V / n) * 100) : 0;
+  const pctE = n ? Math.round((r.E / n) * 100) : 0;
+  const pctD = n ? Math.round((r.D / n) * 100) : 0;
+  const saldo = agregado.gols_pro_total - agregado.gols_contra_total;
+  const saldoTxt = saldo > 0 ? `+${saldo}` : `${saldo}`;
+
+  const resumoHtml = `
+    <div class="analise-resumo">
+      <div class="resumo-card">
+        <div class="resumo-valor">${n}</div>
+        <div class="resumo-label">Jogos analisados</div>
+      </div>
+      <div class="resumo-card">
+        <div class="resumo-valor">
+          <span class="r-v">${r.V}V</span>
+          <span class="r-e">${r.E}E</span>
+          <span class="r-d">${r.D}D</span>
+        </div>
+        <div class="resumo-label">${pctV}% / ${pctE}% / ${pctD}%</div>
+      </div>
+      <div class="resumo-card">
+        <div class="resumo-valor">${agregado.gols_pro_total}&ndash;${agregado.gols_contra_total}</div>
+        <div class="resumo-label">Gols (saldo ${saldoTxt})</div>
+      </div>
+      <div class="resumo-card">
+        <div class="resumo-valor">${agregado.gols_pro_media.toFixed(2)} &ndash; ${agregado.gols_contra_media.toFixed(2)}</div>
+        <div class="resumo-label">Media gols por jogo</div>
+      </div>
+    </div>
+  `;
+
+  // --- Tabela comparativa de stats ---
+  // Lista de stats agrupados por categoria
+  const categorias = {
+    'Ofensivo': [
+      ['xG', 2], ['Remates', 1], ['Remates a baliza', 1], ['Remates a baliza %', 2],
+      ['Toques na area', 1], ['Duelos ofensivos', 1], ['Duelos ofensivos %', 2],
+      ['Contra-ataques', 1], ['Contra-ataques com remate', 1],
+      ['Ataques posicionais', 1], ['Ataques posicionais com remate', 1],
+      ['Cruzamentos', 1], ['Cruzamentos certos', 1], ['Cruzamentos %', 2],
+      ['Entradas na area', 1],
+    ],
+    'Construcao': [
+      ['Posse %', 2], ['Passes', 1], ['Passes certos', 1], ['Passes %', 2],
+      ['Passes progressivos', 1], ['Passes progressivos %', 2],
+      ['Passes longos', 1], ['Passes longos %', 2],
+      ['Passes frente', 1], ['Passes terco final', 1],
+      ['Passes inteligentes', 1], ['Media passes por posse', 2],
+    ],
+    'Defensivo': [
+      ['Duelos defensivos', 1], ['Duelos defensivos %', 2],
+      ['Duelos aereos', 1], ['Duelos aereos %', 2],
+      ['Recuperacoes', 1], ['Intercecoes', 1], ['Carrinhos', 1],
+      ['Faltas', 1], ['Amarelos', 1], ['Vermelhos', 1],
+      ['PPDA', 2],
+    ],
+    'Bola parada': [
+      ['Cantos', 1], ['Cantos com remate', 1],
+      ['Bolas paradas', 1], ['Bolas paradas com remate', 1],
+      ['Pontapes livres', 1], ['Penaltis', 1],
+    ],
+  };
+
+  let tabelaHtml = '<div class="analise-tabela-wrap">';
+  Object.entries(categorias).forEach(([cat, stats]) => {
+    tabelaHtml += `<div class="analise-cat"><div class="analise-cat-title">${cat}</div>`;
+    tabelaHtml += '<table class="analise-tabela"><thead><tr>';
+    tabelaHtml += '<th class="col-stat">Stat</th><th class="col-pro">Equipe</th><th class="col-adv">Adversarios</th><th class="col-diff">Dif</th>';
+    tabelaHtml += '</tr></thead><tbody>';
+    stats.forEach(([key, casas]) => {
+      const p = agregado.media_pro[key];
+      const a = agregado.media_adv[key];
+      if (p === undefined && a === undefined) return;
+      const pF = (typeof p === 'number') ? p.toFixed(casas) : '&mdash;';
+      const aF = (typeof a === 'number') ? a.toFixed(casas) : '&mdash;';
+      const diff = (typeof p === 'number' && typeof a === 'number') ? p - a : null;
+      // Para stats onde MENOR é melhor (Perdas, PPDA, Faltas, Cartões, Gols sofridos, Remates contra), inverter lógica
+      const menorMelhor = /perdas|ppda|faltas|amarelos|vermelhos|sofridos|contra/i.test(key);
+      let diffClass = 'diff-neutro';
+      let diffTxt = '&mdash;';
+      if (diff !== null) {
+        diffTxt = (diff > 0 ? '+' : '') + diff.toFixed(casas);
+        if (Math.abs(diff) < 0.01) diffClass = 'diff-neutro';
+        else if (menorMelhor ? diff < 0 : diff > 0) diffClass = 'diff-pos';
+        else diffClass = 'diff-neg';
+      }
+      tabelaHtml += `<tr><td class="col-stat">${key}</td><td class="col-pro">${pF}</td><td class="col-adv">${aF}</td><td class="col-diff ${diffClass}">${diffTxt}</td></tr>`;
+    });
+    tabelaHtml += '</tbody></table></div>';
+  });
+  tabelaHtml += '</div>';
+
+  // --- Lista de jogos filtrados ---
+  const corResult = (r) => r === 'V' ? 'r-v' : (r === 'D' ? 'r-d' : 'r-e');
+  const jogosHtml = `
+    <div class="analise-jogos">
+      <div class="analise-jogos-title">Jogos analisados (${jogos.length})</div>
+      <table class="jogos-tabela">
+        <thead><tr>
+          <th>Data</th><th>Competicao</th><th>Jogo</th><th>Local</th><th>Placar</th><th>Resultado</th>
+        </tr></thead>
+        <tbody>
+          ${jogos.map(j => `
+            <tr>
+              <td class="jg-data">${j.data || '&mdash;'}</td>
+              <td class="jg-comp">${j.competicao || '&mdash;'}</td>
+              <td class="jg-nome">${j.jogo || '&mdash;'}</td>
+              <td class="jg-local">${j.local === 'casa' ? 'Casa' : (j.local === 'fora' ? 'Fora' : '&mdash;')}</td>
+              <td class="jg-placar">${j.gols_pro ?? '-'}&ndash;${j.gols_contra ?? '-'}</td>
+              <td class="jg-res ${corResult(j.resultado)}">${j.resultado || '&mdash;'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  el.innerHTML = filtrosHtml + resumoHtml + tabelaHtml + jogosHtml;
+
+  // Listeners dos filtros
+  document.getElementById(`an-temp-${timeId}`).addEventListener('change', e => {
+    loadTimeAnalise(timeId, { temporada: e.target.value });
+  });
+  document.getElementById(`an-comp-${timeId}`).addEventListener('change', e => {
+    loadTimeAnalise(timeId, { competicao: e.target.value });
+  });
+  document.getElementById(`an-loc-${timeId}`).addEventListener('change', e => {
+    loadTimeAnalise(timeId, { local: e.target.value });
+  });
+}
+
+function limparTimeFiltros(timeId) {
+  _teamStatsState[timeId] = {};
+  loadTimeAnalise(timeId, {});
+}
+
+// ── Times sub-nav ──
+function showTimesView() { /* removido na versao estatica */ }
+
+async function loadBenchmarksView() {
+  const el = document.getElementById('benchmarks-view');
+  try {
+    const res = await fetch(API + '/api/benchmarks');
+    const posicoes = await res.json();
+
+    el.innerHTML = `
+      <div class="bench-posicoes">
+        ${posicoes.filter(p => p.posicao !== 'OUTROS').map(p =>
+          `<button class="bench-pos-btn" onclick="loadBenchmarkPos('${p.posicao}')">${p.posicao} <span class="bench-pos-n">${p.n}</span></button>`
+        ).join('')}
+      </div>
+      <div id="bench-detail" class="bench-detail"><div class="cal-rel-empty">Selecione uma posicao acima</div></div>
+    `;
+  } catch(e) {
+    el.innerHTML = '<span class="muted">Erro ao carregar</span>';
+  }
+}
+
+async function loadBenchmarkPos(posicao) {
+  document.querySelectorAll('.bench-pos-btn').forEach(b =>
+    b.classList.toggle('active', b.textContent.trim().startsWith(posicao))
+  );
+  const el = document.getElementById('bench-detail');
+  el.innerHTML = '<div class="cal-rel-empty">Carregando...</div>';
+
+  try {
+    const res = await fetch(API + '/api/benchmarks?posicao=' + encodeURIComponent(posicao));
+    const data = await res.json();
+
+    // Stats importantes por categoria
+    const cats = [
+      { title: 'Ataque', keys: [
+        ['Golos/90','Gols/90'], ['Golos esperados/90','xG/90'], ['Remates/90','Remates/90'],
+        ['Remates à baliza, %','Remates baliza%'], ['Dribles/90','Dribles/90'],
+        ['Dribles com sucesso, %','Dribles%'], ['Toques na área/90','Toques area/90'],
+        ['Duelos ofensivos/90','Duelos ofens/90'], ['Corridas progressivas/90','Corridas prog/90'],
+      ]},
+      { title: 'Defesa', keys: [
+        ['Ações defensivas com êxito/90','Acoes def/90'], ['Duelos defensivos/90','Duelos def/90'],
+        ['Duelos defensivos ganhos, %','Duelos def%'], ['Duelos aérios/90','Aereos/90'],
+        ['Duelos aéreos ganhos, %','Aereos%'], ['Interseções/90','Intercecoes/90'],
+        ['Cortes/90','Cortes/90'],
+      ]},
+      { title: 'Passes', keys: [
+        ['Passes/90','Passes/90'], ['Passes certos, %','Passes%'],
+        ['Passes progressivos/90','Progressivos/90'], ['Passes longos/90','Longos/90'],
+        ['Passes longos certos, %','Longos%'], ['Passes chave/90','Chave/90'],
+        ['Passes para terço final/90','Terco final/90'], ['Cruzamentos/90','Cruzamentos/90'],
+      ]},
+    ];
+
+    if (posicao === 'GOLEIRO') {
+      cats.push({ title: 'Goleiro', keys: [
+        ['Defesas, %','Defesas%'], ['Golos sofridos/90','Gols sofr/90'],
+        ['Golos sofridos esperados/90','xGA/90'], ['Jogos sem sofrer golos','Clean sheets'],
+        ['Saídas/90','Saidas/90'],
+      ]});
+    }
+
+    cats.push({ title: 'Dados Fisicos', keys: [
+      ['SC_PSV99','PSV-99'], ['SC_Distancia/90','Distancia/90'], ['SC_M/min','M/min'],
+      ['SC_Corrida/90','Corrida/90'], ['SC_HSR_Dist/90','HSR Dist/90'],
+      ['SC_HSR_Count/90','HSR Count/90'], ['SC_Sprint_Dist/90','Sprint Dist/90'],
+      ['SC_Sprint_Count/90','Sprint Count/90'], ['SC_HI_Dist/90','HI Dist/90'],
+      ['SC_HI_Count/90','HI Count/90'], ['SC_Acel_Alta/90','Acel Alta/90'],
+      ['SC_Desacel_Alta/90','Desacel Alta/90'], ['SC_Mudanca_Direcao/90','Mud Direcao/90'],
+    ]});
+
+    let html = `<div class="bench-header">${posicao} <span class="bench-count">${data.n} jogadores na Serie A</span></div>`;
+    html += '<div class="bench-cats">';
+
+    const hasBota = data.botafogo && Object.keys(data.botafogo).length > 0;
+
+    cats.forEach(cat => {
+      html += `<div class="bench-cat">
+        <div class="stat-group-title">${cat.title}</div>
+        <table class="bench-table">
+          <thead><tr><th>Indicador</th><th>Media</th>${hasBota ? '<th class="bench-bota-th">Botafogo</th>' : ''}<th>Melhor</th><th>Jogador</th></tr></thead>
+          <tbody>`;
+      cat.keys.forEach(([key, label]) => {
+        const avg = data.media[key];
+        const mx = data.max[key];
+        const tp = data.top[key];
+        const bv = data.botafogo ? data.botafogo[key] : undefined;
+        const bj = data.botafogo_jogador ? data.botafogo_jogador[key] : '';
+        if (avg === undefined && mx === undefined) return;
+        const fmtVal = v => v !== undefined ? (typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(2)) : v) : '--';
+        // Cor do valor Botafogo: verde se >= media, vermelho se < media
+        let botaClass = '';
+        if (bv !== undefined && avg !== undefined) {
+          botaClass = bv >= avg ? 'bench-bota-good' : 'bench-bota-bad';
+        }
+        html += `<tr>
+          <td class="bench-label">${label}</td>
+          <td class="bench-avg">${fmtVal(avg)}</td>
+          ${hasBota ? `<td class="bench-bota ${botaClass}" title="${bj || ''}">${fmtVal(bv)}</td>` : ''}
+          <td class="bench-max">${fmtVal(mx)}</td>
+          <td class="bench-top">${tp || '--'}</td>
+        </tr>`;
+      });
+      html += '</tbody></table></div>';
+    });
+
+    html += '</div>';
+    el.innerHTML = html;
+  } catch(e) {
+    el.innerHTML = '<div class="cal-rel-empty">Erro ao carregar benchmarks</div>';
+  }
+}
+
+// Navegar para time a partir da classificacao
+function navToTime(nome) {
+  // Ativar aba Times
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.panel === 'times'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-times').classList.add('active');
+  // Buscar e abrir o time
+  fetch('data/times.json')
+    .then(r => r.json())
+    .then(times => {
+      const t = times.find(x => x.nome === nome || x.nome_curto === nome);
+      if (t) openTimeDetalhe(t.id);
+      else loadTimes();
+    });
+}
+
+
+// ══════════════════════════════════════════════
+//  MINUTAGEM
+// ══════════════════════════════════════════════
+
+let allMinutagem = [];
+let minutagemSort = { col: 'minutos', dir: 'desc' };
+let minutagemLoaded = false;
+
+async function loadMinutagem() {
+  if (minutagemLoaded) { renderMinutagem(); return; }
+  const tbody = document.getElementById('minutagem-tbody');
+  tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:20px">Carregando...</td></tr>';
+
+  try {
+    const res = await fetch('data/minutagem.json');
+    allMinutagem = await res.json();
+    minutagemLoaded = true;
+    populateMinutagemFilters();
+    setupMinutagemEvents();
+    renderMinutagem();
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:20px">Erro ao carregar dados</td></tr>';
+  }
+}
+
+function populateMinutagemFilters() {
+  // Posicoes
+  const posSet = new Set(allMinutagem.map(j => j.pos_ajustada).filter(Boolean));
+  const posOrdem = ['GOLEIRO','ZAGUEIRO DIREITO','ZAGUEIRO ESQUERDO','ZAGUEIRO','LATERAL DIREITO','LATERAL ESQUERDO','VOLANTE','MEDIO','MEIA ATACANTE','EXTREMO DIREITO','EXTREMO ESQUERDO','ATACANTE'];
+  const posList = posOrdem.filter(p => posSet.has(p));
+  const selPos = document.getElementById('minutagem-filtro-pos');
+  selPos.innerHTML = '<option value="">Todas posicoes</option>' +
+    posList.map(p => `<option value="${p}">${p}</option>`).join('');
+
+  // Times
+  const timeSet = [...new Set(allMinutagem.map(j => j.equipe))].sort();
+  const selTime = document.getElementById('minutagem-filtro-time');
+  selTime.innerHTML = '<option value="">Todos os times</option>' +
+    timeSet.map(t => `<option value="${t}">${t}</option>`).join('');
+}
+
+function setupMinutagemEvents() {
+  document.getElementById('minutagem-search').addEventListener('input', renderMinutagem);
+  document.getElementById('minutagem-filtro-pos').addEventListener('change', renderMinutagem);
+  document.getElementById('minutagem-filtro-time').addEventListener('change', renderMinutagem);
+
+  const btn = document.getElementById('minutagem-upload-btn');
+  const input = document.getElementById('minutagem-upload-input');
+  const status = document.getElementById('minutagem-upload-status');
+  if (btn && input && !btn.dataset.bound) {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => input.click());
+    input.addEventListener('change', async () => {
+      const f = input.files[0];
+      if (!f) return;
+      status.textContent = 'Enviando ' + f.name + '...';
+      status.style.color = '';
+      const fd = new FormData();
+      fd.append('file', f);
+      try {
+        const res = await fetch(API + '/api/minutagem/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erro no upload');
+        status.textContent = 'Arquivo importado. Recarregando...';
+        status.style.color = 'var(--ok, #16a34a)';
+        minutagemLoaded = false;
+        await loadMinutagem();
+        status.textContent = 'Atualizado: ' + f.name;
+      } catch (e) {
+        status.textContent = 'Falha: ' + e.message;
+        status.style.color = 'var(--err, #dc2626)';
+      } finally {
+        input.value = '';
+      }
+    });
+  }
+
+  // Sort headers
+  document.querySelectorAll('.minutagem-th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (minutagemSort.col === col) {
+        minutagemSort.dir = minutagemSort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        minutagemSort.col = col;
+        minutagemSort.dir = th.classList.contains('num') ? 'desc' : 'asc';
+      }
+      renderMinutagem();
+    });
+  });
+}
+
+function renderMinutagem() {
+  const q = (document.getElementById('minutagem-search').value || '').toLowerCase().trim();
+  const pos = document.getElementById('minutagem-filtro-pos').value;
+  const time = document.getElementById('minutagem-filtro-time').value;
+
+  let dados = allMinutagem.filter(j => {
+    if (q && !j.nome.toLowerCase().includes(q)) return false;
+    if (pos && j.pos_ajustada !== pos) return false;
+    if (time && j.equipe !== time) return false;
+    return true;
+  });
+
+  // Sort
+  const { col, dir } = minutagemSort;
+  dados.sort((a, b) => {
+    let va = a[col], vb = b[col];
+    if (typeof va === 'string') va = va.toLowerCase();
+    if (typeof vb === 'string') vb = vb.toLowerCase();
+    if (va < vb) return dir === 'asc' ? -1 : 1;
+    if (va > vb) return dir === 'asc' ? 1 : -1;
+    return 0;
+  });
+
+  // Update sort indicators
+  document.querySelectorAll('.minutagem-th.sortable').forEach(th => {
+    th.classList.remove('sorted-asc', 'sorted-desc');
+    if (th.dataset.col === col) {
+      th.classList.add(dir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+    }
+  });
+
+  // Count
+  document.getElementById('minutagem-count').textContent = `${dados.length} jogadores`;
+
+  // Render
+  const tbody = document.getElementById('minutagem-tbody');
+  if (!dados.length) {
+    tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center;padding:20px">Nenhum jogador encontrado</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = dados.map(j => {
+    const escudoSrc = j.escudo ? `/static/escudos/${j.escudo}.png` : null;
+    const escudoHtml = escudoSrc
+      ? `<img src="${escudoSrc}" class="minutagem-escudo" onerror="this.style.display='none'" alt="">`
+      : '';
+    const jogosCls = j.jogos >= 12 ? 'jogos-alto' : (j.jogos >= 8 ? 'jogos-medio' : 'jogos-baixo');
+    return `<tr class="minutagem-row">
+      <td class="minutagem-td nome">${j.nome}</td>
+      <td class="minutagem-td equipe">${escudoHtml}<span>${j.equipe_curto}</span></td>
+      <td class="minutagem-td pos">${j.pos_ajustada}</td>
+      <td class="minutagem-td num">${j.idade || '--'}</td>
+      <td class="minutagem-td num ${jogosCls}">${j.jogos}</td>
+      <td class="minutagem-td num bold">${j.minutos}</td>
+      <td class="minutagem-td num">${j.min_por_jogo}</td>
+      <td class="minutagem-td num">${j.gols || '--'}</td>
+      <td class="minutagem-td num">${j.assists || '--'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+//   CAMPEONATO — Jogos por Rodada + Classificação
+// ═══════════════════════════════════════════════
+
+let campData = null;   // {jogos: [], classif: []}
+let campRodada = 1;
+const CAMP_TOTAL_RODADAS = 38;
+
+// Botao atualizar resultados
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btn-atualizar-resultados');
+  if (btn) btn.addEventListener('click', atualizarResultados);
+});
+
+function atualizarResultados() { alert('Disponivel apenas no portal local.'); }
+
+async function loadCampeonato() {
+  try {
+    const [resJ, resC] = await Promise.all([
+      fetch('data/jogos-campeonato/brasileiro_2026.json'),
+      fetch('data/classificacao/brasileiro_2026.json'),
+    ]);
+    const jogos = await resJ.json();
+    const classif = await resC.json();
+    campData = { jogos, classif };
+
+    // Determinar rodada atual: última rodada com todos os jogos encerrados, +1
+    const rodadasComJogos = {};
+    jogos.forEach(j => {
+      if (!rodadasComJogos[j.rodada]) rodadasComJogos[j.rodada] = { total: 0, enc: 0 };
+      rodadasComJogos[j.rodada].total++;
+      if (j.status === 'encerrado') rodadasComJogos[j.rodada].enc++;
+    });
+    let ultimaCompleta = 0;
+    for (let r = 1; r <= CAMP_TOTAL_RODADAS; r++) {
+      const info = rodadasComJogos[r];
+      if (info && info.enc === info.total && info.total > 0) ultimaCompleta = r;
+      else break;
+    }
+    // Mostrar a próxima rodada a jogar (ou a última se todas jogadas)
+    campRodada = Math.min(ultimaCompleta + 1, CAMP_TOTAL_RODADAS);
+    // Se a rodada seguinte não tem jogos, voltar pra última completa
+    const proxInfo = rodadasComJogos[campRodada];
+    if (!proxInfo || proxInfo.total === 0) campRodada = ultimaCompleta || 1;
+
+    renderCampClassif();
+    renderCampRodadaChips();
+    renderCampJogos();
+    setupCampNav();
+  } catch (e) {
+    console.error('Erro campeonato:', e);
+  }
+}
+
+function setupCampNav() {
+  document.getElementById('camp-prev').onclick = () => {
+    if (campRodada > 1) { campRodada--; renderCampJogos(); updateCampChipActive(); }
+  };
+  document.getElementById('camp-next').onclick = () => {
+    if (campRodada < CAMP_TOTAL_RODADAS) { campRodada++; renderCampJogos(); updateCampChipActive(); }
+  };
+}
+
+function renderCampClassif() {
+  const classif = campData.classif;
+  if (!classif.length) {
+    document.getElementById('camp-classif').innerHTML = '<span class="muted">Sem classificacao</span>';
+    return;
+  }
+  const rodRef = classif[0].rodada_ref || '?';
+  let html = `
+    <div class="classif-title">Classificacao <span class="classif-rodada">ate rodada ${rodRef}</span></div>
+    <table class="classif-table camp-classif-table">
+      <thead><tr>
+        <th class="classif-pos">#</th>
+        <th class="classif-time">Time</th>
+        <th>P</th><th>J</th><th>V</th><th>E</th><th>D</th>
+        <th>GP</th><th>GC</th><th>SG</th>
+      </tr></thead>
+      <tbody>`;
+
+  classif.forEach(t => {
+    const isBota = t.time.toLowerCase().includes('botafogo');
+    const sg = (t.gols_pro || 0) - (t.gols_contra || 0);
+    const zoneClass = t.posicao <= 4 ? 'zone-liberta'
+      : t.posicao <= 6 ? 'zone-sula'
+      : t.posicao >= 17 ? 'zone-rebaixa' : '';
+    html += `<tr class="${isBota ? 'classif-bota' : ''} ${zoneClass}">
+      <td class="classif-pos">${t.posicao}</td>
+      <td class="classif-time">
+        ${getEscudoImg(t.time)}
+        <a class="classif-link" onclick="navToTime('${t.time.replace(/'/g,"\\'")}')">${t.time}</a>
+      </td>
+      <td class="classif-pts">${t.pontos}</td>
+      <td>${t.jogos}</td>
+      <td>${t.vitorias}</td>
+      <td>${t.empates}</td>
+      <td>${t.derrotas}</td>
+      <td>${t.gols_pro || 0}</td>
+      <td>${t.gols_contra || 0}</td>
+      <td class="${sg > 0 ? 'text-green' : sg < 0 ? 'text-red' : ''}">${sg >= 0 ? '+' : ''}${sg}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('camp-classif').innerHTML = html;
+}
+
+function getEscudoImg(nome) {
+  const src = getEscudoSrc(nome);
+  if (!src) return '';
+  return `<img src="${src}" class="camp-escudo-mini" onerror="this.style.display='none'" alt="">`;
+}
+
+function renderCampRodadaChips() {
+  const el = document.getElementById('camp-rodada-chips');
+  const rodadasComJogos = {};
+  campData.jogos.forEach(j => {
+    if (!rodadasComJogos[j.rodada]) rodadasComJogos[j.rodada] = { total: 0, enc: 0 };
+    rodadasComJogos[j.rodada].total++;
+    if (j.status === 'encerrado') rodadasComJogos[j.rodada].enc++;
+  });
+
+  let html = '';
+  for (let r = 1; r <= CAMP_TOTAL_RODADAS; r++) {
+    const info = rodadasComJogos[r];
+    const isActive = r === campRodada;
+    let status = 'future';
+    if (info) {
+      if (info.enc === info.total) status = 'done';
+      else if (info.enc > 0) status = 'partial';
+    }
+    html += `<button class="camp-chip ${status} ${isActive ? 'active' : ''}" data-rod="${r}" onclick="setCampRodada(${r})">${r}</button>`;
+  }
+  el.innerHTML = html;
+}
+
+function updateCampChipActive() {
+  document.querySelectorAll('.camp-chip').forEach(c => {
+    c.classList.toggle('active', parseInt(c.dataset.rod) === campRodada);
+  });
+  document.getElementById('camp-rodada-label').textContent = `Rodada ${campRodada}`;
+}
+
+function setCampRodada(r) {
+  campRodada = r;
+  renderCampJogos();
+  updateCampChipActive();
+}
+
+function renderCampJogos() {
+  const jogos = campData.jogos.filter(j => j.rodada === campRodada);
+  document.getElementById('camp-rodada-label').textContent = `Rodada ${campRodada}`;
+
+  if (!jogos.length) {
+    document.getElementById('camp-jogos').innerHTML = '<span class="muted" style="padding:20px;display:block;text-align:center">Nenhum jogo nesta rodada</span>';
+    return;
+  }
+
+  let html = '<div class="camp-jogos-grid">';
+  jogos.forEach(j => {
+    const encerrado = j.status === 'encerrado';
+    const isBota = j.time_casa.includes('Botafogo') || j.time_fora.includes('Botafogo');
+
+    // Determinar resultado para cada time
+    let classCasa = '', classFora = '';
+    if (encerrado) {
+      if (j.gols_casa > j.gols_fora) { classCasa = 'win'; classFora = 'loss'; }
+      else if (j.gols_casa < j.gols_fora) { classCasa = 'loss'; classFora = 'win'; }
+      else { classCasa = 'draw'; classFora = 'draw'; }
+    }
+
+    html += `
+      <div class="camp-match ${isBota ? 'camp-match-bota' : ''} ${encerrado ? '' : 'camp-match-future'}">
+        <div class="camp-match-time ${classCasa}">
+          ${getEscudoImg(j.time_casa)}
+          <span class="camp-match-nome">${j.time_casa}</span>
+        </div>
+        <div class="camp-match-placar">
+          ${encerrado
+            ? `<span class="camp-placar-num">${j.gols_casa}</span>
+               <span class="camp-placar-x">x</span>
+               <span class="camp-placar-num">${j.gols_fora}</span>`
+            : `<span class="camp-placar-vs">vs</span>`}
+        </div>
+        <div class="camp-match-time ${classFora}">
+          ${getEscudoImg(j.time_fora)}
+          <span class="camp-match-nome">${j.time_fora}</span>
+        </div>
+      </div>`;
+  });
+  html += '</div>';
+  document.getElementById('camp-jogos').innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
